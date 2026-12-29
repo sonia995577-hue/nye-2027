@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<title>Tampa 住处 4 选 1（12/30 到 1/3）</title>
+<!-- tampa-stays-share-v1 -->
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surf: #F5F5F4;
+  --ink: #222222;
+  --ink-2: #5E5E5E;
+  --line: #EBEBEB;
+  --rose: #D90B4A;
+  --ok: #156F38;
+  --warn: #9A4A06;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 14px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+body:has(dialog[open]) { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; background: var(--surf); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--ink); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.skip-link {
+  position: fixed; left: 16px; top: -100px; z-index: 200;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  background: var(--ink); color: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 600;
+}
+.skip-link:focus { top: 10px; }
+
+.top-bar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top-in {
+  max-width: 720px; margin: 0 auto; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.top-title h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
+.top-title p { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.back-link {
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; white-space: nowrap; flex: none;
+}
+
+main {
+  max-width: 720px; margin: 0 auto;
+  padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
+}
+
+.stay-card {
+  padding-bottom: 32px; margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.stay-card:last-of-type { margin-bottom: 28px; }
+
+.media {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  border-radius: 16px; overflow: hidden; background: var(--surf);
+}
+.track {
+  display: flex; width: 100%; height: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.track::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%; width: 100%; height: 100%;
+  scroll-snap-align: start; scroll-snap-stop: always;
+}
+.slide-btn { display: block; width: 100%; height: 100%; min-width: 44px; min-height: 44px; }
+.slide-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+.cnt-pill {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  background: rgba(17,17,17,.74); color: #FFFFFF;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.dots {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+  display: flex; align-items: center; gap: 6px; pointer-events: none;
+}
+.dot-i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+.dot-i.on { background: #FFFFFF; transform: scale(1.25); }
+.arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,.94); color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  display: none; align-items: center; justify-content: center; font-size: 20px;
+}
+.arrow.prev { left: 10px; }
+.arrow.next { right: 10px; }
+@media (hover: hover) {
+  .media:hover .arrow, .media:focus-within .arrow { display: inline-flex; }
+}
+
+.head-row {
+  margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.kicker { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.stay-card h2 {
+  margin: 4px 0 0; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em;
+}
+.price-box { text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+.price-main { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.price-sub { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+@media (max-width: 480px) { .price-box { text-align: left; } }
+
+.specs {
+  margin: 8px 0 0; font-size: 14px; color: var(--ink); font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  margin: 8px 0 0; display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; line-height: 1.45;
+}
+.s-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 4px; }
+.s-dot.ok { background: var(--ok); }
+.s-dot.warn { background: var(--warn); }
+.ok-t { color: var(--ok); font-weight: 600; }
+.warn-t { color: var(--warn); font-weight: 600; }
+
+.desc { margin: 10px 0 0; font-size: 14px; color: var(--ink); line-height: 1.6; }
+.caveat { margin: 4px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+
+.drives {
+  margin: 12px 0 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.dr-k { display: block; font-size: 12px; color: var(--ink-2); }
+.dr-v { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.dr-v.fast { color: var(--ok); }
+.dr-v.slow { color: var(--warn); }
+
+.ab-link {
+  margin-top: 6px; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+.sec-block { margin-bottom: 36px; scroll-margin-top: 72px; }
+.sec-block h2 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+.sec-sub { margin: 0 0 12px; font-size: 12px; color: var(--ink-2); }
+.map-btn {
+  display: block; width: 100%; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--surf);
+}
+
+.poll-wrap {
+  width: 100%; min-height: 440px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); background: #FFFFFF;
+}
+.poll-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.poll-fallback {
+  margin-top: 8px; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 12px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+
+.foot-note {
+  margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.55;
+}
+
+.float-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  padding: 16px 16px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, #FFFFFF 68%, rgba(255,255,255,0));
+  display: flex; justify-content: center; pointer-events: none;
+}
+.vote-cta {
+  pointer-events: auto;
+  min-height: 48px; min-width: 220px; padding: 0 28px;
+  border-radius: 999px; background: var(--rose); color: #FFFFFF;
+  font-size: 14px; font-weight: 700;
+  box-shadow: 0 6px 20px rgba(217,11,74,.28);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Lightbox */
+dialog.lb {
+  margin: 0; padding: 0; border: 0;
+  width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  background: rgba(17,17,17,.96); color: #FFFFFF;
+}
+dialog.lb[open] { display: grid; grid-template-rows: auto 1fr auto; }
+dialog.lb::backdrop { background: rgba(17,17,17,.96); }
+.lb-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+.lb-title { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.92); }
+.lb-close {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,.16); color: #FFFFFF; font-size: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lb-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 0; padding: 0 12px;
+}
+.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; background: transparent; }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(0,0,0,.58); color: #FFFFFF; font-size: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lb-nav.prev { left: 10px; }
+.lb-nav.next { right: 10px; }
+.lb-cap { margin: 0; padding: 12px 16px 18px; text-align: center; font-size: 12px; color: rgba(255,255,255,.88); }
+dialog.lb :focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到房源列表</a>
+
+<header class="top-bar">
+  <div class="top-in">
+    <div class="top-title">
+      <h1>Tampa 住处 4 选 1</h1>
+      <p>12/30 到 1/3 · 4 晚 · 5 成人 · 均支持凌晨自助入住</p>
+    </div>
+    <a class="back-link" href="../#tampa">&#8592; 看行程</a>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <div id="cards"></div>
+
+  <section class="sec-block" id="map">
+    <h2>4 套位置与 5 天景点地图</h2>
+    <p class="sec-sub">点图放大查看。车程按区域中心估算，含 D1 机场、D2 达利与跨年烟花、D3 海牛、D4 Sarasota、D5 集市。</p>
+    <button type="button" class="map-btn" id="open-map" aria-label="点击全屏放大 4 套房源位置地图">
+      <img src="assets/geo_map.webp" alt="4 套候选房源与 5 天核心景点真实位置图" loading="lazy">
+    </button>
+  </section>
+
+  <section class="sec-block" id="vote">
+    <h2>投票（可多选 · 匿名）</h2>
+    <p class="sec-sub">无需登录，同一 Wi-Fi 下每人可各自投票。勾选你愿意住的几套，投完可直接看票数。</p>
+    <div class="poll-wrap" id="strawpoll_6QnMQveAVne" style="height:460px;">
+      <iframe title="Tampa 3 卧室住哪套？（12/30 到 1/3 · 可多选）" id="strawpoll_iframe_6QnMQveAVne" src="https://strawpoll.com/embed/6QnMQveAVne" allow="fullscreen"></iframe>
+    </div>
+    <a class="poll-fallback" href="https://strawpoll.com/6QnMQveAVne" target="_blank" rel="noopener noreferrer">如果投票框未显示，点这里在新页面投票 &#8599;</a>
+  </section>
+
+  <p class="foot-note">说明：价格与在架状态核实于 12/29 凌晨（PT），Airbnb 标价为 4 晚税前，含税约按 13% 估算，最终以预订页为准。因去程航班预计 23:54 落地，4 套均已核实支持 15:00 或 16:00 后随时智能锁/密码锁入住。</p>
+</main>
+
+<div class="float-bar">
+  <a class="vote-cta" href="#vote">去投票（可多选）</a>
+</div>
+
+<dialog class="lb" id="lightbox" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-top">
+    <p class="lb-title" id="lb-title"></p>
+    <button type="button" class="lb-close" id="lb-close" aria-label="关闭大图预览">&times;</button>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <button type="button" class="lb-nav prev" id="lb-prev" aria-label="上一张">&#8249;</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <button type="button" class="lb-nav next" id="lb-next" aria-label="下一张">&#8250;</button>
+  </div>
+  <p class="lb-cap" id="lb-cap"></p>
+</dialog>
+
+<script>
+(() => {
+  const STAYS = [
+    {
+      num: '1',
+      id: '767312032463531052',
+      tag: '选项 1 · 口碑最稳 · 恒温泳池',
+      title: '1. Seminole 恒温泳池与白石壁炉独栋',
+      price: '$1,910',
+      priceSub: '4 晚税前（含税约 $2,158 · 人均 $108/晚）',
+      specs: '3 卧 4 床 2 卫（1 King + 1 Queen + 1 上下铺）· 4.92 分（164 评）',
+      ok: true,
+      status: '可秒订 · 16:00 后随时智能锁 · 12/30 前可部分退款',
+      desc: '白石壁炉配藤编软装，干净温和，冬天明确免费加热盐水泳池加私人 Hot tub，离 Largo 暖白灯海约 9 分钟。',
+      caveat: '注意：其中一间是上下铺；10:00 退房偏早；离海牛三姐妹泉单程约 123 分、Sarasota 约 67 分。',
+      drives: [['机场落地', '约 36 分', ''], ['跨年返程', '约 28 分', ''], ['5 天总程', '约 8.5 小时', '']],
+      photos: [
+        ['assets/ab_sp01_1.webp', '白石壁炉、藤编茶几与皮沙发客厅'],
+        ['assets/ab_sp01_0.webp', '免费加热的私人盐水泳池与躺椅'],
+        ['assets/ab_sp01_3.webp', '原木长桌与黑色法式双开门餐厅'],
+        ['assets/ab_sp01_2.webp', '灰白色平层独栋前院与草坪']
+      ]
+    },
+    {
+      num: '3',
+      id: '1651448162173426798',
+      tag: '选项 3 · 位置最均衡 · 3.5 卫',
+      title: '3. Clearwater 临湾泳池与跨海桥日出独栋',
+      price: '$2,797',
+      priceSub: '4 晚税前（含税约 $3,161 · 人均 $158/晚）',
+      specs: '3 卧 3 床 3.5 卫 · 5.0 分（11 评）',
+      ok: false,
+      status: '需房东 24h 审批 · 16:00 后智能锁 · 不可退款',
+      desc: '泳池直面海湾与跨海桥，胡桃木餐桌、大窗卧室、石纹步入式淋浴间，3.5 卫五个人早晚洗漱完全不抢。',
+      caveat: '注意：非秒订，需等房东 24 小时内确认；3 张床具体尺寸未写，申请时需顺手确认；海牛单程约 107 分、Sarasota 约 69 分。',
+      drives: [['机场落地', '约 25 分', 'fast'], ['跨年返程', '约 29 分', ''], ['5 天总程', '约 7.7 小时', 'fast']],
+      photos: [
+        ['assets/ab_sp03_0.webp', '直面海湾朝霞的私人泳池与躺椅'],
+        ['assets/ab_sp03_2.webp', '胡桃木椭圆餐桌与开放式客餐厅'],
+        ['assets/ab_sp03_4.webp', '大窗采光的明亮卧室'],
+        ['assets/ab_sp03_3.webp', '石纹玻璃步入式淋浴间'],
+        ['assets/ab_sp03_1.webp', '现代水景入户步道外观']
+      ]
+    },
+    {
+      num: '5',
+      id: '1449995917163167215',
+      tag: '选项 5 · 总车程最短 · 可免费退',
+      title: '5. Seminole Heights 1920 年代红砖平房',
+      price: '$1,341',
+      priceSub: '4 晚税前（含税约 $1,515 · 人均 $76/晚）',
+      specs: '3 卧 3 床 2 卫 · 4.74 分（23 评）· 无泳池',
+      ok: true,
+      status: '可秒订 · 15:00 后随时密码锁 · 12/29 15:00 前免费退',
+      desc: '老橡树下的 1920 年代复古平房，黑色壁炉、木地板、三面采光明亮卧室配橄榄绿厨房，在 Tampa 市内咖啡街区。',
+      caveat: '注意：没有泳池，4.74 分最低；床型尺寸未写；去海牛最短（约 98 分），但 Sarasota 单程约 74 分最远。',
+      drives: [['机场落地', '约 17 分', 'fast'], ['跨年返程', '约 37 分', ''], ['5 天总程', '约 7.4 小时', 'fast']],
+      photos: [
+        ['assets/1449995917163167215_01.webp', '白色转角沙发、复古木地板与开放式客餐厅'],
+        ['assets/1449995917163167215_00.webp', '百年老橡树遮荫下的 1920 年代平房外观'],
+        ['assets/1449995917163167215_02.webp', '黑色砖砌壁炉与金色拱形镜'],
+        ['assets/1449995917163167215_03.webp', '三面采光的明亮主卧与浅木地板'],
+        ['assets/1449995917163167215_05.webp', '柔和浅色调次卧与竹编百叶窗'],
+        ['assets/1449995917163167215_04.webp', '橄榄绿墙面配原木橱柜与棋盘格厨房']
+      ]
+    },
+    {
+      num: '6',
+      id: '1840637824835908237',
+      tag: '选项 6 · 一线白沙滩 · 三张大床',
+      title: '6. Madeira Beach 402 海景露台 3 卧 3 卫',
+      price: '$3,038',
+      priceSub: '4 晚税前（含税约 $3,433 · 人均 $172/晚）',
+      specs: '3 卧 3 床 3 卫（1 King + 2 Queen）· 新上线 0 评',
+      ok: true,
+      status: '可秒订 · 16:00 后智能锁 · 12/30 前可部分退款',
+      desc: '正对墨西哥湾白沙滩，下楼就是沙滩，唯一明确三张大床且全员独立卫浴，超大海景露台配躺椅和吧台。',
+      caveat: '注意：是海边公寓楼不是独栋院子，新上线 0 评价；出岛上高速稍慢，海牛单程约 128 分、Sarasota 约 65 分。',
+      drives: [['机场落地', '约 41 分', 'slow'], ['跨年返程', '约 27 分', ''], ['5 天总程', '约 8.7 小时', 'slow']],
+      photos: [
+        ['assets/1840637824835908237_00.webp', '宽阔海景露台休闲沙发区，直面墨西哥湾白沙滩'],
+        ['assets/1840637824835908237_01.webp', '明亮海景客厅，落地推拉门直通大露台'],
+        ['assets/1840637824835908237_03.webp', '露台双人躺椅，正对一望无际的海景'],
+        ['assets/1840637824835908237_05.webp', '开放式白色现代厨房与客餐厅全景'],
+        ['assets/1840637824835908237_04.webp', '露台户外吧台岛台与海景视野'],
+        ['assets/1840637824835908237_11.webp', '落地窗海景圆桌餐厅与露台衔接区']
+      ]
+    }
+  ];
+
+  const cardsEl = document.getElementById('cards');
+  cardsEl.innerHTML = STAYS.map((s, si) => {
+    const slides = s.photos.map(([src, alt], pi) =>
+      `<div class="slide"><button type="button" class="slide-btn" data-si="${si}" data-pi="${pi}" aria-label="放大查看第 ${pi + 1} 张：${alt}"><img src="${src}" alt="${alt}" loading="${si === 0 && pi < 2 ? 'eager' : 'lazy'}"></button></div>`
+    ).join('');
+    const dots = s.photos.map((_, pi) => `<span class="dot-i${pi === 0 ? ' on' : ''}"></span>`).join('');
+    const drs = s.drives.map(([k, v, c]) => `<div><span class="dr-k">${k}</span><span class="dr-v ${c}">${v}</span></div>`).join('');
+    return `
+      <article class="stay-card" id="stay-${s.num}">
+        <div class="media" data-gal="${si}">
+          <div class="track" role="region" tabindex="0" aria-label="${s.title} 照片，共 ${s.photos.length} 张">${slides}</div>
+          <button type="button" class="arrow prev" aria-label="上一张照片">&#8249;</button>
+          <button type="button" class="arrow next" aria-label="下一张照片">&#8250;</button>
+          <div class="dots" aria-hidden="true">${dots}</div>
+          <span class="cnt-pill" aria-hidden="true">1 / ${s.photos.length}</span>
+        </div>
+        <div class="head-row">
+          <div>
+            <p class="kicker">${s.tag}</p>
+            <h2>${s.title}</h2>
+          </div>
+          <div class="price-box">
+            <span class="price-main">${s.price}</span>
+            <span class="price-sub">${s.priceSub}</span>
+          </div>
+        </div>
+        <p class="specs">${s.specs}</p>
+        <p class="status"><span class="s-dot ${s.ok ? 'ok' : 'warn'}" aria-hidden="true"></span><span class="${s.ok ? 'ok-t' : 'warn-t'}">${s.status}</span></p>
+        <p class="desc">${s.desc}</p>
+        <p class="caveat">${s.caveat}</p>
+        <div class="drives">${drs}</div>
+        <a class="ab-link" href="https://www.airbnb.com/rooms/${s.id}?check_in=2026-12-30&amp;check_out=2027-01-03&amp;adults=5" target="_blank" rel="noopener noreferrer">查看 Airbnb 原页面 &#8599;</a>
+      </article>
+    `;
+  }).join('');
+
+  // Carousel sync
+  document.querySelectorAll('[data-gal]').forEach(box => {
+    const track = box.querySelector('.track');
+    const dots = [...box.querySelectorAll('.dot-i')];
+    const pill = box.querySelector('.cnt-pill');
+    const total = dots.length;
+    let cur = 0;
+    const sync = () => {
+      const w = track.clientWidth || 1;
+      cur = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+      pill.textContent = `${cur + 1} / ${total}`;
+    };
+    track.addEventListener('scroll', sync, { passive: true });
+    box.querySelector('.prev').addEventListener('click', () => {
+      track.scrollTo({ left: ((cur - 1 + total) % total) * track.clientWidth, behavior: 'smooth' });
+    });
+    box.querySelector('.next').addEventListener('click', () => {
+      track.scrollTo({ left: ((cur + 1) % total) * track.clientWidth, behavior: 'smooth' });
+    });
+  });
+
+  // Lightbox (supports stays & single map image)
+  const lb = document.getElementById('lightbox');
+  const lbTitle = document.getElementById('lb-title');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  const lbClose = document.getElementById('lb-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  const lbStage = document.getElementById('lb-stage');
+  let lbItems = [], lbName = '', lbIdx = 0, lbReturn = null;
+
+  function renderLb() {
+    const [src, alt] = lbItems[lbIdx];
+    lbTitle.textContent = lbItems.length > 1 ? `${lbName} · ${lbIdx + 1} / ${lbItems.length}` : lbName;
+    lbImg.src = src; lbImg.alt = alt; lbCap.textContent = alt;
+    const multi = lbItems.length > 1;
+    lbPrev.style.display = multi ? 'inline-flex' : 'none';
+    lbNext.style.display = multi ? 'inline-flex' : 'none';
+  }
+  function openLb(name, items, idx, trigger) {
+    lbName = name; lbItems = items; lbIdx = idx; lbReturn = trigger;
+    renderLb();
+    if (!lb.open) lb.showModal();
+    lbClose.focus();
+  }
+  document.querySelectorAll('.slide-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const s = STAYS[Number(b.dataset.si)];
+      openLb(s.title, s.photos, Number(b.dataset.pi), b);
+    });
+  });
+  document.getElementById('open-map').addEventListener('click', e => {
+    openLb('4 套位置地图', [['assets/geo_map.webp', '4 套候选房源与 5 天核心景点真实位置图']], 0, e.currentTarget);
+  });
+  const stepLb = d => { if (lbItems.length > 1) { lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; renderLb(); } };
+  lbClose.addEventListener('click', () => lb.close());
+  lbPrev.addEventListener('click', () => stepLb(-1));
+  lbNext.addEventListener('click', () => stepLb(1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === lbStage) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
+  });
+  lb.addEventListener('close', () => { if (lbReturn) lbReturn.focus(); lbReturn = null; });
+
+  // StrawPoll postMessage resize + anonymous session token
+  const POLL_ID = '6QnMQveAVne';
+  const pollFrame = document.getElementById('strawpoll_iframe_' + POLL_ID);
+  function getToken() {
+    const k = 'sp_tok_' + POLL_ID;
+    try {
+      let v = localStorage.getItem(k);
+      if (!v) {
+        v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+        localStorage.setItem(k, v);
+      }
+      return v;
+    } catch { return String(Math.random()).slice(2) + Date.now(); }
+  }
+  window.addEventListener('message', e => {
+    if (!/^https:\/\/([a-z0-9-]+\.)?strawpoll\.com$/.test(e.origin) || !e.data || !e.data.type) return;
+    if (pollFrame && e.source !== pollFrame.contentWindow) return;
+    if (e.data.type === 'strawpoll_resize' && e.data.id === POLL_ID) {
+      const box = document.getElementById('strawpoll_' + POLL_ID);
+      const h = Number(e.data.value);
+      if (box && h > 0) box.style.height = Math.max(380, h + 16) + 'px';
+    } else if (e.data.type === 'strawpoll_request_session_token' && e.data.id === POLL_ID) {
+      pollFrame.contentWindow.postMessage({ type: 'strawpoll_return_session_token', value: getToken() }, e.origin);
+    }
+  });
+})();
+</script>
+</body>
+</html>
