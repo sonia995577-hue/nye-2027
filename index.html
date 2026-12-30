@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v2r9-20261229 -->
+<!-- tampa-mobile-v2r10-20261230 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -888,18 +888,18 @@ const DAYS = [
   },
   {
     id:"d2", num:2, date:"12/31", wk:"周四", sleep:"5 号房", title:"火烈鸟、豪宅 & 烟花",
-    drive:"3.8h", wx:"10 到 18°C 晴 · 零点 13°C", sun:"17:46",
+    drive:"3.8h", wx:"10 到 18°C 晴 · 晚间 14°C", sun:"17:46",
     icon:A+"clay_flamingo.png",
-    chips:["12:30 抱鳄鱼","海边豪宅","Siesta 日落","00:00 烟花"],
-    whisper:"10:30 出发（11:00 死线）· 零点体感 9°C 备羽绒",
+    chips:["12:30 抱鳄鱼","海边豪宅","Siesta 日落","21:00 烟花"],
+    whisper:"10:30 出发（11:00 死线）· 晚间体感 9°C 备羽绒",
     cautions:[
       "10:30 出发（加州 07:30），最晚 11:00 上车。若拖到 11:00，车上先网购票，进门先冲 12:30 抱小鳄鱼再喂火烈鸟（堵超 20 分钟兜底改赶 15:30 场）。",
       "朋友原订的 Ulele 已改期到 1/3（具体时间待核，详见 D5 与「预订」页）。",
       "海边豪宅（Ringling）12/31 16:30 停入、17:00 关门（1/1 闭馆），建议订 15:30 豪宅 1 楼场，16:30 到 16:40 出发赶日落；无登塔团，仅刷卡（不支持 Amex 感应）。",
-      "跨年烟花定在 Vinoy Park 免费海边草坪看 00:00 主场（车停 Sundial 或 South Core 车库，先到先得）；先在餐厅或车里暖到 23:20 再走过去。",
-      "零点海边风大、体感约 9°C，车里提前备羽绒服和围巾；早饭可带车上吃（火烈鸟园禁带外食）。"
+      "跨年烟花先看 21:00 早场（Vinoy Park 北侧或 North Shore Park 免费草坪），觉得不错就回家，不过瘾再留看 00:00 主场（约 10 分钟）。17:15 起码头周边部分封路，优先停 South Core 车库。",
+      "晚间海边风大、体感约 9 到 10°C，车里提前备羽绒服和围巾；早饭可带车上吃（火烈鸟园禁带外食）。"
     ],
-    eat:"<b>早餐：</b>住处旁步行买 La Segunda Bakery 或 Spaddy's Coffee 带车上吃（火烈鸟园禁带外食）。<br><br><b>午餐（2 家备选）：</b>① Mariscos Azteca（墨西哥番茄海鲜石锅配蒜香面包，人均约 $35，941-210-3873）；② Lucky 8（2026 米其林必比登新奥尔良小馆，仅 walk-in 最多 6 人，941-444-0155）。朋友原订的 Ulele 已改期到 1/3（具体时间待核）。<br><br><b>晚餐（待定）：</b>看完 Siesta 日落建议订 20:00 后，优先码头步行圈（如 Isu、Fortu、Juno & the Peacock、Allelo）。吃完先在餐厅或车里暖到 23:20，上好厕所再步行去 Vinoy Park 看烟花。",
+    eat:"<b>早餐：</b>住处旁步行买 La Segunda Bakery 或 Spaddy's Coffee 带车上吃（火烈鸟园禁带外食）。<br><br><b>午餐（2 家备选）：</b>① Mariscos Azteca（墨西哥番茄海鲜石锅配蒜香面包，人均约 $35，941-210-3873）；② Lucky 8（2026 米其林必比登新奥尔良小馆，仅 walk-in 最多 6 人，941-444-0155）。朋友原订的 Ulele 已改期到 1/3（具体时间待核）。<br><br><b>晚餐（待定）：</b>17:00 到 18:00 先在车上吃点心垫肚子。看完 Siesta 日落约 19:15 到 19:30 到码头圈，为赶 21:00 烟花建议选普通单点或快吃（约 1 小时，20:35 出门走去草坪；或致电码头 4 楼 Teak 727-513-8325 问能否边吃边看）。跨年夜不去付费酒吧，务必提前订餐或确认营业。",
     stops:[
       {
         sid:"d2_sjg", n:"喂火烈鸟 & 抱小鳄鱼", t:"11:50", brief:"12:30 抱小鳄鱼 · 约 13:00 离开",
@@ -967,25 +967,25 @@ const DAYS = [
         ]
       },
       {
-        sid:"d2_dinner", n:"跨年晚餐（待定）", t:"20:00", brief:"码头步行圈 · 车库先到先得",
+        sid:"d2_dinner", n:"跨年晚餐（待定）", t:"19:30", brief:"建议单点快吃 · 赶 21:00 烟花",
         leg:"过桥北上 · 约 71 分钟", legWarn:"堵车约 1.5h+", kind:"food", status:"warn",
         addr:"300 Beach Dr NE, St. Petersburg, FL 33701",
-        pass:{label:"建议 20:00 后", code:"待预订", warn:true},
+        pass:{label:"约 19:30 · 20:35 走", code:"待预订", warn:true},
         photos:[A+"allelo.webp"],
         tips:[
-          {b:"步行圈备选", txt:"Isu（$165/人）、Fortu（$175/人）、Juno & the Peacock、Allelo（$175/人，仅室外）。Wild Child、Kojo、Noble Rice 已满；余位与退改以订位页为准。"},
-          {b:"停车", txt:"停 Sundial Garage（117 2nd St N）或 South Core Garage（101 1st Ave S），均先到先得、无需提前订。"}
+          {b:"节奏与选店", txt:"17:00 到 18:00 先在车上垫点心。19:15 到 19:30 到后约有 1 小时吃饭，优先普通单点或上菜快的店（2 小时 4 道式套餐会赶不上 21:00），也可致电码头 4 楼 Teak（727-513-8325）问能否边吃边看。跨年夜不去付费酒吧，定好后替换具体地址。"},
+          {b:"停车与封路", txt:"优先停市府首推的 South Core Garage（101 1st Ave S，限高 6'10\"，活动价常为 $10 到 $15+），满了停 Al Lang 露天场（不限高）。17:15 到 01:00 封闭 2nd Ave N、Bayshore Dr 及 1st Ave N（1st 到 3rd St N）；Sundial（117 2nd St N，限高 7'0\"）紧邻封路段，若用 ParkWhiz 预订须填对租车车牌。"}
         ]
       },
       {
-        sid:"d2_fw", n:"跨年零点主烟花", t:"00:00", brief:"Vinoy Park 草坪 · 约 20 分钟 · 免费",
-        leg:"23:20 出发 · 从车库步行约 18 分钟", legIcon:"walk", kind:"spark",
+        sid:"d2_fw", n:"跨年海边烟花", t:"21:00", brief:"先看早场 · 00:00 可选 · 免费",
+        leg:"20:35 出发 · 从车库步行约 21 分钟", legIcon:"walk", kind:"spark",
         en:"Vinoy Park", addr:"701 Bayshore Dr NE, St. Petersburg, FL 33701",
         photos:[A+"pier_fw.webp", A+"vinoy_dusk.webp"],
         tips:[
-          {b:"看点与站位", txt:"定在码头北边免费的 Vinoy Park 海边草坪看 00:00 主场（约 20 分钟，21:00 另有儿童早场）。没有主会场霓虹 DJ 舞台，画面更干净；若局部围出燃放区，往旁边草坪或北边 North Shore Park 站即可。"},
-          {b:"避风与停车", txt:"先在餐厅或车里暖到 23:20 左右，从 Sundial Garage（117 2nd St N）走约 18 分钟（备选 South Core Garage，101 1st Ave S）。草坪无专属厕所，出发前先在餐厅上好厕所；The Vinoy 酒店 22:00 后跨年活动仅限住客与会员。"},
-          {warn:true, b:"保暖", txt:"零点约 12.5°C、体感约 9°C 加海风，羽绒服必穿。散场开车约 38 分钟，约 01:30 到 01:40 到家，明早可以睡懒觉！"}
+          {b:"先看 21:00 再决定", txt:"21:00 早场今年首办（官方未公布时长，主办方 813-464-1657），觉得不错就直接回家；不过瘾再留看 00:00 主场（市府 12/22 公告约 10 分钟）。当晚偏东北风、烟往西南飘，站 Vinoy Park 北侧草坪少吃烟；若遇局部施工或围挡，往北走几步到 North Shore Park。"},
+          {b:"停车与封路", txt:"优先停 South Core Garage（101 1st Ave S，走约 21 分钟，早走或留到零点都灵活；若吃晚了赶时间，可改走 9 分钟到 Demens Landing 远看），备选 Al Lang 露天场或北边 Old Northeast 街区路边（看清禁停牌，走 8 到 12 分钟）。17:15 到 01:00 码头周边部分封路，别停码头自带场。草坪无专属厕所，出发前先上好；The Vinoy 酒店 22:00 后仅限住客与会员。"},
+          {warn:true, b:"保暖与回程", txt:"21:00 约 14°C（体感 9.5°C），零点约 12.5°C（体感 9°C），海风大，羽绒服必穿。只看 21:00 约 22:15 到家；若留看零点，约 01:30 到家，明早可以睡懒觉！"}
         ]
       }
     ]
@@ -1162,7 +1162,7 @@ const DAYS = [
 
 const BOOKINGS = [
   {id:"bk_ring", title:"海边豪宅 Ringling 1 楼", when:"12/31 周四 建议 15:30 场 · 5人", cost:"$45 / 人", status:"待预订", done:false, url:"https://my.ringling.org/packages/flex/63320", note:"16:30 停入，16:35 走赶日落，无登塔团"},
-  {id:"bk_nye", title:"跨年晚餐 (12/31)", when:"12/31 周四 建议 20:00 后 · 5人", cost:"Isu $165 / Fortu $175 等", status:"待预订", done:false, url:"https://www.opentable.com/", note:"看完 Siesta 日落北上，码头步行圈"},
+  {id:"bk_nye", title:"跨年晚餐 (12/31)", when:"12/31 周四 约 19:30 · 5人", cost:"待选（优先单点）", status:"待预订", done:false, url:"https://www.opentable.com/", note:"车上先垫点心，20:35 走去赶 21:00 烟花"},
   {id:"bk_dali", title:"达利博物馆门票", when:"1/1 周五 14:00 场 · 5人", cost:"$32 / 人", status:"待预订", done:false, url:"https://thedali.org/", note:"不退不换，停车 $10 刷卡；可选 15:30 光影 +$15"},
   {id:"bk_meals", title:"1/1 午晚餐 & 1/2 晚餐", when:"1/1 午 12:15 / 晚 18:45 · 1/2 晚 19:15", cost:"5 人 · 餐厅待定", status:"待预订", done:false, note:"1/1 午在达利附近；1/2 晚暂列 Yummy House 备选"},
   {id:"bk_ss2_ok", title:"Silver Springs 官方透明船", when:"1/2 周六 11:00 到 13:00 · 5人 (2双1单)", cost:"$275 税前 + $2/人", status:"已订", done:true, note:"10:30 签到，提前填免责书"},
@@ -1189,7 +1189,7 @@ const OOTD = [
 ];
 
 const TODOS = [
-  {id:"td3", t:"核对 Ulele 时间 & 敲定 4 顿待定餐", s:"Ulele 已改 1/3（核几点）；待定 12/31 晚（20:00 后）、1/1 午晚、1/2 晚"},
+  {id:"td3", t:"核对 Ulele 时间 & 敲定 4 顿待定餐", s:"Ulele 已改 1/3（核几点）；待定 12/31 晚（约 19:30）、1/1 午晚、1/2 晚"},
   {id:"td4", t:"把航班号填进租车订单", s:"防 SFO 延误过零点关门；顺便问过路费日费（别盲买 SunPass Mini）"},
   {id:"td5", t:"12/30 盯航班、提前去 SFO", s:"98% 雷雨大风易延误，多留时间；美东比加州快 3 小时"},
   {id:"td7", t:"对一下行李大小 & 填划船 Waiver", s:"5 人坐 SUV 别都带大箱；提前填好 1/2 划船邮件里的免责书"},
@@ -1787,8 +1787,8 @@ const MAP_DAYS = [
       {key:"MA", num:"2", label:"午餐二选一", time:"13:10", name:"午餐二选一（备选）", sub:"约 10 分 · Mariscos / Lucky 8", sid:"d2_lunch", pickSheet:true, addr:"1100 N Tuttle Ave #8, Sarasota, FL 34237", rDir:"r", rOff:[14,14], rOffZ:11.8},
       {key:"RING", num:"3", label:"海边豪宅", time:"14:30", name:"海边豪宅 & 粉色美术馆", sub:"约 11 分 · 15:30 场 · 16:35 走", sid:"d2_ring", addr:"5401 Bay Shore Rd, Sarasota, FL 34243", rDir:"r", rOff:[20,-16], rOffZ:11.8},
       {key:"SIESTA", num:"4", label:"Siesta 日落", time:"17:00", name:"Siesta Beach 白沙滩日落", sub:"开车约 24 分 · 17:46 日落", sid:(DAYS.some(x=>(x.stops||[]).some(s=>s.sid==="d2_siesta"))?"d2_siesta":"d2_lido"), addr:"948 Beach Rd, Sarasota, FL 34242", rDir:"l", rOff:[-10,10], rOffZ:11.8},
-      {key:"PIER", num:"5", label:"晚餐 & 烟花", time:"20:00", name:"跨年晚餐 & 海边烟花", sub:"约 71 分 · Vinoy Park · 00:00", sid:"d2_fw", addr:((DAYS.flatMap(x=>x.stops||[]).find(s=>s.sid==="d2_fw")||{}).addr || "600 2nd Ave NE, St. Petersburg, FL 33701"), rDir:"l"},
-      {key:"HOME", isHome:true, isRet:true, hidePin:true, label:"回 5 号房", time:"00:40", name:"散场回 5 号房", sub:"开车约 38 分 · 约 01:30 到家", sid:"d1_home", addr:HOME_ADDR, q:HOME_Q},
+      {key:"PIER", num:"5", label:"晚餐 & 烟花", time:"19:30", name:"跨年晚餐 & 海边烟花", sub:"约 71 分 · 21:00 烟花（00:00 可选）", sid:"d2_fw", addr:((DAYS.flatMap(x=>x.stops||[]).find(s=>s.sid==="d2_fw")||{}).addr || "600 2nd Ave NE, St. Petersburg, FL 33701"), rDir:"l"},
+      {key:"HOME", isHome:true, isRet:true, hidePin:true, label:"回 5 号房", time:"21:30", name:"散场回 5 号房", sub:"开车约 38 分 · 约 22:15 到家", sid:"d1_home", addr:HOME_ADDR, q:HOME_Q},
     ],
     legs:[
       {id:"HOME_SJG",    toIdx:1, lbl:"60到90分", t:0.50, off:[30,0]},
