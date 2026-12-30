@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v2r4-20261229 -->
+<!-- tampa-mobile-v2r5-20261229 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -77,12 +77,22 @@ body.sheet-open .app{transform:scale(.97)}
 .s1-quiet-dot{width:7px;height:7px;border-radius:50%;background:#16A34A}
 
 /* Pure-White Borderless Plush Hero */
-.s1-open-art{position:relative;margin:-2px -16px 6px;background:#FFFFFF;user-select:none}
-.s1-art-stage{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;background:#FFFFFF;overflow:hidden}
-.s1-art-stage img,.s1-loop-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF}
-.s1-loop-vid{opacity:0;pointer-events:none;transition:opacity .25s ease}
+.s1-open-art{position:relative;margin:-2px -16px 2px;background:#FFFFFF;user-select:none}
+.s1-art-stage{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;background:#FFFFFF;overflow:hidden;cursor:grab;touch-action:pan-y}
+.s1-art-stage.is-dragging{cursor:grabbing}
+.s1-art-stage:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+.s1-art-stage img,.s1-tt-canvas,.s1-loop-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF;pointer-events:none}
+.s1-tt-canvas{opacity:0;transition:opacity .12s ease}
+.s1-tt-canvas.is-show{opacity:1}
+.s1-loop-vid{opacity:0;transition:opacity .25s ease}
 .s1-loop-vid.is-playing{opacity:1}
 .s1-loop-vid::-webkit-media-controls,.s1-loop-vid::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.s1-tt-row{display:flex;justify-content:center;align-items:center;height:24px;margin:-4px 0 4px}
+.s1-tt-hint{font-size:11.5px;color:var(--ink-2);letter-spacing:.02em;line-height:1}
+.s1-tt-reset{position:relative;border:0;background:var(--surface-2);color:var(--ink);font-size:11.5px;font-weight:700;padding:3px 12px;min-height:24px;border-radius:999px;cursor:pointer;line-height:1}
+.s1-tt-reset::after{content:"";position:absolute;inset:-8px -10px}
+.s1-tt-reset:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.s1-tt-hint[hidden],.s1-tt-reset[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.s1-loop-vid{display:none!important}}
 
 /* Coral Vertical Spine & Day Cards (1:1 Hawaii Style 1) */
@@ -853,44 +863,254 @@ function dayRouteStops(d){
   return qs;
 }
 
+const HERO_TT_URLS = [A+"hero_tt_0.webp", A+"hero_tt_1.webp", A+"hero_tt_2.webp", A+"hero_tt_3.webp", A+"hero_tt_4.webp", A+"hero_tt_5.webp"];
+const HERO_TT_TOTAL = 72, HERO_TT_SHEETS = 6, HERO_TT_COLS = 3, HERO_TT_FW = 864, HERO_TT_FH = 486;
+const heroTtImgs = new Array(HERO_TT_SHEETS).fill(null);
+let heroTtLoaded = 0, heroTtStarted = false, heroTt = null;
+const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+function loadHeroTtSheets(){
+  if(heroTtStarted) return;
+  heroTtStarted = true;
+  const fetchOne = (s, next) => {
+    const im = new Image();
+    im.decoding = "async";
+    im.onload = () => {
+      heroTtImgs[s] = im;
+      heroTtLoaded++;
+      if(heroTt){ heroTt.lastFrame = -1; heroTt.sync(); heroTt.wake(); }
+      if(next) next();
+    };
+    im.onerror = () => { if(next) next(); };
+    im.src = HERO_TT_URLS[s];
+  };
+  // Interleaved: sheet 0 unlocks all 360° (every 30°) first, then 3 (15°), then remaining (5°)
+  fetchOne(0, () => { [3, 1, 4, 2, 5].forEach(s => fetchOne(s)); });
+}
+
 function resumeHeroVideo(){
   const vid = $("#heroLoopVid");
   if(!vid) return;
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(prefersReducedMotion()){
     vid.pause();
     vid.classList.remove("is-playing");
     return;
   }
+  if(heroTt && (!heroTt.live || heroTt.dragging || heroTt.zoom >= 1.01)) return;
   if($("#v-trips")?.hidden || document.hidden) return;
   if(!vid.paused && vid.readyState >= 2){ vid.classList.add("is-playing"); return; }
   vid.muted = true;
   const p = vid.play();
   if(p && p.catch) p.catch(()=> vid.classList.remove("is-playing"));
 }
+
 function initHeroVideo(){
-  const vid = $("#heroLoopVid");
-  if(!vid) return;
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const stage = $("#heroStage"), canvas = $("#heroTtCanvas"), vid = $("#heroLoopVid");
+  const hint = $("#heroTtHint"), resetBtn = $("#heroTtReset");
+  if(!stage || !canvas || !vid) return;
+  const ctx = canvas.getContext("2d");
+  const norm = d => ((d % 360) + 360) % 360;
+  const shortD = (a, b) => ((b - a + 540) % 360) - 180;
+  let vidReady = false, lastX = 0, lastDist = 0, startX = 0, startY = 0, locked = false, moved = false, lastTap = 0, prevTs = 0;
+  const ptrs = new Map();
+
+  const st = heroTt = {
+    deg: 0, tDeg: 0, vel: 0, zoom: 1, tZoom: 1,
+    dragging: false, live: true, lastFrame: -1, lastZoom: -1, raf: 0,
+    sync(){
+      const showVid = st.live && vidReady && !st.dragging && st.zoom < 1.01 && !prefersReducedMotion();
+      vid.classList.toggle("is-playing", showVid);
+      canvas.classList.toggle("is-show", !showVid && !st.live && heroTtLoaded > 0);
+      if(hint) hint.hidden = !st.live;
+      if(resetBtn) resetBtn.hidden = st.live;
+    },
+    wake(){
+      if(!st.raf){ prevTs = performance.now(); st.raf = requestAnimationFrame(tick); }
+    }
+  };
+
+  function nearestLoaded(idx){
+    idx = ((idx % HERO_TT_TOTAL) + HERO_TT_TOTAL) % HERO_TT_TOTAL;
+    if(heroTtImgs[idx % HERO_TT_SHEETS]) return idx;
+    for(let d = 1; d <= 6; d++){
+      const a = (idx + d) % HERO_TT_TOTAL, b = (idx - d + HERO_TT_TOTAL) % HERO_TT_TOTAL;
+      if(heroTtImgs[a % HERO_TT_SHEETS]) return a;
+      if(heroTtImgs[b % HERO_TT_SHEETS]) return b;
+    }
+    return -1;
+  }
+
+  function draw(idx, zoom){
+    const fi = nearestLoaded(idx);
+    if(fi < 0) return false;
+    const r = stage.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(1, Math.round(r.width * dpr)), ch = Math.max(1, Math.round(r.height * dpr));
+    if(canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
+    const s = fi % HERO_TT_SHEETS, j = Math.floor(fi / HERO_TT_SHEETS);
+    const sx = (j % HERO_TT_COLS) * HERO_TT_FW, sy = Math.floor(j / HERO_TT_COLS) * HERO_TT_FH;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    const dw = cw * zoom, dh = ch * zoom;
+    ctx.drawImage(heroTtImgs[s], sx, sy, HERO_TT_FW, HERO_TT_FH, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    return true;
+  }
+
+  function enterRotate(){
+    loadHeroTtSheets();
+    if(st.live){
+      st.live = false;
+      if(heroTtLoaded > 0 && st.lastFrame < 0 && draw(0, 1)){ st.lastFrame = 0; st.lastZoom = 1000; }
+      if(!vid.paused) vid.pause();
+      st.sync();
+    }
+    st.wake();
+  }
+
+  function goFront(){
+    st.vel = 0;
+    st.tDeg = st.deg + shortD(st.deg, 0);
+    st.tZoom = 1;
+    st.wake();
+  }
+
+  function tick(now){
+    const dt = Math.min(0.05, Math.max(0.001, (now - prevTs) / 1000));
+    prevTs = now;
+    if(!st.dragging && Math.abs(st.vel) > 0.12){
+      st.tDeg += st.vel * 0.42;
+      st.vel *= Math.pow(0.88, dt * 60);
+    } else if(!st.dragging){
+      st.vel = 0;
+    }
+    const k = st.dragging ? 0.58 : (1 - Math.pow(0.0015, dt));
+    st.deg += (st.tDeg - st.deg) * k;
+    st.zoom += (st.tZoom - st.zoom) * (1 - Math.pow(0.002, dt));
+
+    const settled = !st.dragging && Math.abs(st.vel) < 0.05 && Math.abs(st.tDeg - st.deg) < 0.25 && Math.abs(st.tZoom - st.zoom) < 0.005;
+    if(settled){ st.deg = st.tDeg; st.zoom = st.tZoom; }
+
+    const nd = norm(st.deg);
+    if(!st.dragging && Math.abs(st.vel) < 0.05 && Math.abs(st.tDeg - st.deg) < 0.8 && Math.abs(shortD(nd, 0)) < 4.5 && st.tZoom < 1.01 && st.zoom < 1.015){
+      if(!st.live){
+        st.deg = 0; st.tDeg = 0; st.zoom = 1; st.tZoom = 1; st.live = true;
+        st.sync();
+        resumeHeroVideo();
+      }
+      st.raf = 0;
+      return;
+    }
+
+    if(!st.live && heroTtLoaded > 0){
+      const idx = Math.round(nd / 360 * HERO_TT_TOTAL) % HERO_TT_TOTAL;
+      const zKey = Math.round(st.zoom * 1000);
+      if(idx !== st.lastFrame || zKey !== st.lastZoom){
+        if(draw(idx, st.zoom)){ st.lastFrame = idx; st.lastZoom = zKey; }
+      }
+    }
+    if(settled){ st.raf = 0; return; }
+    st.raf = requestAnimationFrame(tick);
+  }
+
+  stage.addEventListener("pointerdown", e => {
+    loadHeroTtSheets();
+    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if(ptrs.size === 1){
+      startX = lastX = e.clientX; startY = e.clientY; moved = false;
+      locked = e.pointerType === "mouse";
+      if(locked){ try{ stage.setPointerCapture(e.pointerId); }catch{} st.dragging = true; stage.classList.add("is-dragging"); }
+      st.vel = 0;
+    } else if(ptrs.size === 2){
+      const a = [...ptrs.values()];
+      lastDist = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      st.dragging = true; moved = true;
+      enterRotate();
+    }
+  });
+  stage.addEventListener("pointermove", e => {
+    if(!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if(ptrs.size === 1){
+      const adx = Math.abs(e.clientX - startX), ady = Math.abs(e.clientY - startY);
+      if(!locked){
+        if(adx < 6 && ady < 6) return;
+        if(ady > adx * 1.15){ ptrs.delete(e.pointerId); return; }
+        locked = true; st.dragging = true; stage.classList.add("is-dragging");
+        try{ stage.setPointerCapture(e.pointerId); }catch{}
+        lastX = e.clientX;
+      }
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      if(adx > 3) moved = true;
+      if(!moved) return;
+      const sens = 360 / Math.max(260, stage.clientWidth * 0.92);
+      st.tDeg -= dx * sens;
+      st.vel = -dx * sens;
+      enterRotate();
+    } else if(ptrs.size === 2){
+      const a = [...ptrs.values()];
+      const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if(lastDist > 0){
+        st.tZoom = Math.max(1, Math.min(2.2, st.tZoom * (d / lastDist)));
+        enterRotate();
+      }
+      lastDist = d;
+    }
+  });
+  const endPtr = e => {
+    const wasSingle = ptrs.size === 1 && ptrs.has(e.pointerId);
+    ptrs.delete(e.pointerId);
+    if(ptrs.size < 2) lastDist = 0;
+    if(ptrs.size === 0){
+      st.dragging = false; locked = false; stage.classList.remove("is-dragging");
+      if(wasSingle && !moved && e.type === "pointerup" && !st.live){
+        const now = performance.now();
+        if(now - lastTap < 320){ goFront(); lastTap = 0; }
+        else lastTap = now;
+      }
+      st.sync();
+      if(!st.live) st.wake();
+    }
+  };
+  stage.addEventListener("pointerup", endPtr);
+  stage.addEventListener("pointercancel", endPtr);
+  stage.addEventListener("keydown", e => {
+    if(e.key === "ArrowLeft"){ e.preventDefault(); st.tDeg += 15; enterRotate(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); st.tDeg -= 15; enterRotate(); }
+    else if(e.key === "Home" || e.key === "0"){ e.preventDefault(); goFront(); }
+  });
+  if(resetBtn) resetBtn.addEventListener("click", goFront);
+
+  if(prefersReducedMotion()){
     vid.removeAttribute("autoplay");
     vid.removeAttribute("src");
     vid.load();
-    return;
+  } else {
+    vid.addEventListener("playing", () => { vidReady = true; st.sync(); });
+    vid.addEventListener("pause", () => { vidReady = false; st.sync(); });
+    vid.addEventListener("error", () => { vidReady = false; st.sync(); });
+    resumeHeroVideo();
+    document.addEventListener("WeixinJSBridgeReady", resumeHeroVideo, {once:true});
+    document.addEventListener("touchstart", resumeHeroVideo, {once:true, passive:true});
   }
-  vid.addEventListener("playing", ()=> vid.classList.add("is-playing"));
-  vid.addEventListener("pause", ()=> vid.classList.remove("is-playing"));
-  vid.addEventListener("error", ()=> vid.classList.remove("is-playing"));
-  resumeHeroVideo();
-  document.addEventListener("WeixinJSBridgeReady", resumeHeroVideo, {once:true});
-  document.addEventListener("touchstart", resumeHeroVideo, {once:true, passive:true});
+  // Preload 360° sheets shortly after first paint so dragging feels instant without blocking hero video
+  setTimeout(loadHeroTtSheets, 450);
 }
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) resumeHeroVideo(); });
 
 function renderHome(){
   $("#homeBody").innerHTML = `
     <div class="s1-open-art">
-      <div class="s1-art-stage">
-        <img class="s1-hero-still" src="${A}hero_loop_poster.jpg" alt="Tampa 跨年 2.5D 毛毡小岛插画">
+      <div class="s1-art-stage" id="heroStage" tabindex="0" role="img" aria-label="Tampa 跨年 3D 毛毡小岛，可左右拖动或按左右方向键旋转 360 度">
+        <img class="s1-hero-still" src="${A}hero_loop_poster.jpg" alt="">
+        <canvas class="s1-tt-canvas" id="heroTtCanvas" aria-hidden="true"></canvas>
         <video class="s1-loop-vid" id="heroLoopVid" src="${A}hero_loop.mp4" poster="${A}hero_loop_poster.jpg" autoplay loop muted playsinline webkit-playsinline x5-playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+      <div class="s1-tt-row">
+        <span class="s1-tt-hint" id="heroTtHint">↔ 左右拖动转 360°</span>
+        <button type="button" class="s1-tt-reset" id="heroTtReset" hidden>回正面</button>
       </div>
     </div>
     <div class="s1-spine">${DAYS.map((d,i)=>`
