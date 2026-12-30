@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v1r2-20261229 -->
+<!-- tampa-mobile-v2-20261229 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -171,6 +171,17 @@ body.sheet-open .app{transform:scale(.97)}
 .l3-tip-card b{color:var(--ink)}
 .l3-tip-card.warn{background:#FFF8EE;border:1px solid #F2DEC3;color:#5C340E}
 .l3-tip-card.warn b{color:#9A4D12}
+.l3-opt{background:#F8F7F4;border:1px solid #ECE8E0;border-radius:18px;padding:12px;margin-bottom:12px}
+.l3-opt-imgs{display:grid;grid-template-columns:1.15fr 1fr;gap:6px;margin-bottom:10px}
+.l3-opt-imgs img{width:100%;height:128px;object-fit:cover;border-radius:12px;display:block;background:#EFECE6}
+.l3-opt-tag{font-size:11px;font-weight:750;color:#8C867E;letter-spacing:.02em;margin-bottom:2px}
+.l3-opt-name{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.015em;line-height:1.28}
+.l3-opt-meta{font-size:12px;font-weight:600;color:#5C5750;margin-top:3px}
+.l3-opt-desc{font-size:12.5px;color:#4A4640;line-height:1.52;margin-top:7px}
+.l3-opt-desc b{color:var(--ink)}
+.l3-opt-addr{font-size:11.5px;color:#8C867E;margin-top:6px}
+.l3-opt-acts{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin-top:10px}
+.l3-opt-acts .l3-btn-pri,.l3-opt-acts .l3-btn-sec{padding:9px 10px;font-size:12.5px;border-radius:11px}
 
 /* Pass Card */
 .pass-card{margin:0 0 14px;border-radius:18px;background:#F8F7F4;border:1px solid #E8E4DC;overflow:hidden}
@@ -400,54 +411,77 @@ const DAYS = [
     ]
   },
   {
-    id:"d2", num:2, date:"12/31", wk:"周四", sleep:"5 号房", title:"Ulele、火烈鸟 & 烟花",
-    drive:"3.2h", wx:"10 到 18°C 晴 · 零点 13°C", sun:"17:46",
+    id:"d2", num:2, date:"12/31", wk:"周四", sleep:"5 号房", title:"火烈鸟、豪宅 & 烟花",
+    drive:"3.5h", wx:"10 到 18°C 晴 · 零点 13°C", sun:"17:46",
     icon:A+"clay_flamingo.png",
-    chips:["Ulele 午餐","喂火烈鸟","海边豪宅","00:00 烟花"],
-    whisper:"12/31 已约 Ulele（离家 7 分钟）· 零点体感 9°C 备羽绒",
+    chips:["12:30 抱鳄鱼","午餐二选一","海边豪宅","00:00 烟花"],
+    whisper:"10:30 出发（11:00 死线）· 零点体感 9°C 备羽绒",
     cautions:[
-      "12/31 已约 Ulele 午餐（离 5 号房仅 7 分钟），建议 12:30 左右吃完出发，留足时间赶火烈鸟园（16:00 关）和豪宅（17:00 关）。",
-      "12/31 海边豪宅（Ringling）1 楼 10:00 到 16:00 有 13 场可买，17:00 关，无登塔团。",
+      "10:30 出发（加州 07:30），最晚 11:00 上车。若拖到 11:00，车上先网购票，进门先冲 12:30 抱小鳄鱼再喂火烈鸟（堵超 20 分钟兜底改赶 15:30 场）。",
+      "朋友原订的 12/31 中午 Ulele 已保留，建议改到 1/3 12:30（待与朋友确认，详见 D5 与「预订」页）。",
+      "海边豪宅（Ringling）12/31 16:30 停入、17:00 关门（1/1 闭馆），建议订 15:30 豪宅 1 楼场，无登塔团，仅刷卡（不支持 Amex 感应）。",
       "豪宅旁收费灯展 12/31 办私人晚宴不开，已改到 1/1 晚看免抢票的植物园灯光秀。",
-      "零点码头海风大、体感约 9°C，车里提前备羽绒服和围巾。"
+      "零点码头海风大、体感约 9°C，车里提前备羽绒服和围巾；早饭可带车上吃（火烈鸟园禁带外食）。"
     ],
-    eat:"午餐：Ulele（12/31 已约，离家 7 分钟；必点烤生蚝、炸秋葵、鳄鱼肉玉米球）。晚餐：首选跨年码头步行圈（Allelo、Fortu、Juno & the Peacock、Teak），吃完去 The Vinoy 大堂避风等倒数。",
+    eat:"<b>早餐：</b>住处旁步行买 La Segunda Bakery 或 Spaddy's Coffee 带车上吃（火烈鸟园禁带外食）。<br><br><b>午餐（2 家备选）：</b>① Mariscos Azteca（墨西哥番茄海鲜石锅配蒜香面包，人均约 $35，941-210-3873）；② Lucky 8（2026 米其林必比登新奥尔良小馆，仅 walk-in 最多 6 人，941-444-0155）。朋友原订的 Ulele 建议改到 1/3 中午（待确认）。<br><br><b>晚餐：</b>首选跨年码头步行圈（Allelo、Fortu、Juno & the Peacock、Teak），吃完去 The Vinoy 大堂避风等倒数。",
     stops:[
       {
-        sid:"d2_ulele", n:"Ulele 河边午餐", t:"11:30", brief:"已预约（请核具体几点）· 离家 7 分钟",
-        leg:"从 5 号房出发 · 7 分钟", kind:"food", status:"ok",
-        addr:"1810 N Highland Ave, Tampa, FL 33602",
-        pass:{label:"12/31 已预约", code:"核对具体时间"},
-        photos:[A+"ulele.webp"],
-        tips:[
-          {b:"推荐点菜", txt:"Charbroiled Oysters 烤生蚝、Okra Fries 炸秋葵、Gator Hush Puppies。"},
-          {warn:true, b:"控制时长", txt:"建议 12:30 左右吃完出发南下，后面火烈鸟园 16:00 关、豪宅 17:00 关。"}
-        ]
-      },
-      {
-        sid:"d2_sjg", n:"喂火烈鸟", t:"13:45", brief:"Sarasota Jungle Gardens · 16:00 关",
-        leg:"开车约 70 分钟南下", kind:"pin",
+        sid:"d2_sjg", n:"喂火烈鸟 & 抱小鳄鱼", t:"11:50", brief:"12:30 抱小鳄鱼 · 约 13:00 离开",
+        leg:"10:30 出发 · 约 77 分钟 (61.7 mi)", legWarn:"最晚 11:00",
+        kind:"pin", status:"warn",
         addr:"3701 Bay Shore Rd, Sarasota, FL 34234",
         bookUrl:"https://sarasotajunglegardens.com/",
-        pass:{label:"门票 $24.99", code:"16:00 闭园"},
+        pass:{label:"门票 $24.99 · 鳄鱼 +$5", code:"12:30 准点", warn:true},
         photos:[A+"flamingo.webp", A+"croc.webp"],
         tips:[
-          {b:"怎么玩", txt:"逛约 1 小时 15 分，先手喂火烈鸟（冬天别买鳄鱼粮，买小羊粮）。"}
+          {b:"门口一次买齐", txt:"免费停车，从纪念品店收银台刷卡买门票（$24.99/人）、火烈鸟粮（约 $3.50/包，园内自助机只收硬币）和抱小鳄鱼票（$5/人）。禁带外食，带驱蚊液和防晒。"},
+          {b:"怎么玩", txt:"进门直奔火烈鸟先喂（躲开孔雀，火烈鸟怕它且孔雀啄手痛），顺路看眼小羊区，12:30 准点去陶瓷鳄鱼旁抱小鳄鱼（30 分钟窗口）。跳过 12:00 鸟秀、抱鹦鹉和鳄鱼粮。"},
+          {warn:true, b:"若拖到 11:00 出发", txt:"约 12:20 到，车上先网购票，进门先冲 12:30 抱小鳄鱼，12:45 到 13:20 再喂鸟。若堵超 20 分钟错过，兜底改赶 15:30 最后一场（16:00 闭园）。"}
         ]
       },
       {
-        sid:"d2_ring", n:"海边豪宅 & 粉色美术馆", t:"15:05", brief:"The Ringling 1 楼 · 17:00 闭馆",
-        leg:"开车 3 分钟", kind:"spark", status:"warn",
+        sid:"d2_lunch", n:"午餐二选一（备选）", t:"13:10", brief:"Mariscos Azteca · Lucky 8",
+        leg:"开车约 10 分钟", kind:"food",
+        addr:"1100 N Tuttle Ave #8, Sarasota, FL 34237",
+        pass:{label:"2 家备选", code:"海鲜石锅 / 必比登小馆"},
+        options:[
+          {
+            tag:"备选 1 · 墨西哥海鲜 · 热乎过瘾",
+            name:"Mariscos Azteca",
+            meta:"人均约 $35 · 11:00 到 21:00 · 距园 10 分 / 去豪宅 11 分",
+            desc:"<b>推荐：</b>番茄蛤蜊汤底热石锅 Molcajete Siete Mares（$33.98，选配蒜香面包）、菠萝海鲜碗、牛肉 fajita。<b>避开：</b>龙虾（偏老）和前菜 ceviche。门头极小不透光、像没开门，店小建议去前致电确认 12/31 营业与 5 人位。",
+            addr:"1100 N Tuttle Ave #8, Sarasota, FL 34237",
+            tel:"941-210-3873",
+            photos:[A+"ma_pot.webp", A+"ma_fajita.webp"]
+          },
+          {
+            tag:"备选 2 · 2026 米其林必比登 · 复古时髦",
+            name:"Lucky 8 Luncheonette",
+            meta:"新奥尔良风 · 11:00 到 22:00 · 距园 10 分 / 去豪宅 12 分",
+            desc:"<b>推荐：</b>烤鸡熏肠 Gumbo 浓汤、Po'boy 三明治、Smash Burger（铁托盘休闲风，装修很有氛围）。<b>注意：</b>官网仅 walk-in 不接受预约、最多 6 人，12/31 中午可能需稍等，去前可致电问营业与人流。",
+            addr:"1812 S Osprey Ave, Sarasota, FL 34239",
+            tel:"941-444-0155",
+            photos:[A+"l8_wide.jpg", A+"l8_sand.webp"]
+          }
+        ],
+        tips:[
+          {b:"原订 Ulele", txt:"朋友原订的 12/31 中午 Ulele 已保留，建议改到 1/3 12:30（待确认），见 D5 与「预订」页。"}
+        ]
+      },
+      {
+        sid:"d2_ring", n:"海边豪宅 & 粉色美术馆", t:"14:30", brief:"建议 15:30 豪宅 1 楼 · 17:00 闭馆",
+        leg:"开车约 11 分钟", kind:"spark", status:"warn",
         addr:"5401 Bay Shore Rd, Sarasota, FL 34243",
-        bookUrl:"https://my.ringling.org/events?startDate=2026-12-31&endDate=2026-12-31",
-        pass:{label:"12/31 1 楼 13 场可买", code:"$45 / 人", warn:true},
+        bookUrl:"https://my.ringling.org/packages/flex/63320",
+        pass:{label:"16:30 停入 · 仅刷卡", code:"$45 / 人", warn:true},
         photos:[A+"ring_court.webp", A+"cdz.webp"],
         tips:[
-          {b:"逛法", txt:"直奔海边豪宅一楼与露台，15:30 到 16:30 黄金光正好拍粉色中庭。12/31 无顶楼登塔团。"}
+          {b:"逛法", txt:"先逛马戏团博物馆的手工微缩模型和粉色中庭，15:30 进 Cà d'Zan 豪宅一楼（从门口走过去留 10 到 15 分钟），15:30 到 16:30 黄金光最出片。"},
+          {b:"购票提醒", txt:"网购联票 $45/人（现场 $48），免费停车，仅刷卡（不支持 Amex 感应）。12/31 无顶楼登塔团，1/1 闭馆，余票以官网为准。"}
         ]
       },
       {
-        sid:"d2_lido", n:"白沙滩看日落", t:"17:00", brief:"Lido Key · 17:46 日落 · 免费",
+        sid:"d2_lido", n:"白沙滩看日落", t:"17:05", brief:"Lido Key · 17:46 日落 · 免费",
         leg:"开车 14 分钟", kind:"sun",
         addr:"400 Benjamin Franklin Dr, Sarasota, FL 34236",
         photos:[A+"lido.webp", A+"siesta.webp"],
@@ -456,10 +490,10 @@ const DAYS = [
         ]
       },
       {
-        sid:"d2_dinner", n:"跨年晚餐", t:"19:30", brief:"优先码头步行圈 · 需手机查 OpenTable",
-        leg:"过桥回码头 · 约 50 分钟", kind:"food", status:"warn",
+        sid:"d2_dinner", n:"跨年晚餐", t:"19:45", brief:"优先码头步行圈 · 需手机查 OpenTable",
+        leg:"过桥回码头 · 约 64 分钟", legWarn:"堵车约 1.5h", kind:"food", status:"warn",
         addr:"300 Beach Dr NE, St. Petersburg, FL 33701",
-        pass:{label:"建议 19:30 到 20:30", code:"待预订", warn:true},
+        pass:{label:"建议 19:45 到 20:30", code:"待预订", warn:true},
         photos:[A+"allelo.webp"],
         tips:[
           {b:"步行圈首选", txt:"Allelo（$175/人固定套餐）、Fortu、Juno & the Peacock、Teak。Wild Child、Kojo、Noble Rice 已满。"}
@@ -471,7 +505,8 @@ const DAYS = [
         addr:"600 2nd Ave NE, St. Petersburg, FL 33701",
         photos:[A+"pier_fw.webp"],
         tips:[
-          {warn:true, b:"保暖", txt:"体感约 9°C 加海风，羽绒服必穿。散场开车 37 分钟约 01:40 到家，明早可以睡懒觉！"}
+          {b:"两场与避风", txt:"21:00 另有早场烟花，00:00 为主烟花（约 20 分钟）。吃完晚饭可先去 The Vinoy 大堂或酒吧避风等倒数。"},
+          {warn:true, b:"保暖", txt:"体感约 9°C 加海风，羽绒服必穿。散场开车约 38 分钟，约 01:40 到家，明早可以睡懒觉！"}
         ]
       }
     ]
@@ -588,14 +623,14 @@ const DAYS = [
     id:"d5", num:5, date:"1/3", wk:"周日", sleep:"返程 SFO", title:"首周日市集 & 回家",
     drive:"34m", wx:"11 到 22°C 晴 · SFO 小雨", sun:"",
     icon:A+"clay_market.png",
-    chips:["10:15 退房","首周日市集","花房喝茶","16:25 飞"],
+    chips:["10:15 退房","首周日市集","Ulele 待改","16:25 飞"],
     whisper:"退房空调调 75°F · SFO 晚间 89% 小雨，外套和伞随身带",
     cautions:[
       "11:00 前退房：倒垃圾到 E Frierson 桶、清冰箱、空调调 75°F、锁门窗、发消息告知 Andi。",
-      "午餐可在 Hyde Park 商圈或去机场前顺路解决（Ulele 已在 12/31 吃过）。",
+      "朋友原订 12/31 中午的 Ulele 建议改到今天 12:30（待确认，电话 813-999-4952）；若无位也可改 1/1 晚或 1/2 晚。",
       "还车前记得加油并解绑 SunPass；19:27 落地 SFO 有小雨和大风，带伞和外套上飞机。"
     ],
-    eat:"出门前可步行买 La Segunda Bakery 古巴面包或 Spaddy's Coffee。午餐可在 Hyde Park Village 吃，或再去 Yummy House / 附近简餐。",
+    eat:"出门前可步行买 La Segunda Bakery 古巴面包或 Spaddy's Coffee。午餐：Ulele 河边餐厅（原订 12/31，建议改 1/3 12:30 待确认；若未改期可在 Hyde Park Village 吃）。",
     stops:[
       {
         sid:"d5_out", n:"5 号房退房", t:"10:15", brief:"11:00 前退房 · 行李放车上",
@@ -619,16 +654,27 @@ const DAYS = [
         addr:"420 W Kennedy Blvd, Tampa, FL 33606",
         photos:[A+"oe.webp"],
         tips:[
-          {b:"轻松逛", txt:"逛书店、买杯 TeBella 茶或咖啡拍照，顺便在 Hyde Park 或周边吃顿轻松午餐。"}
+          {b:"轻松逛", txt:"逛书店、买杯 TeBella 茶或咖啡拍照，约 12:20 出发开 4 分钟去 Ulele。"}
         ]
       },
       {
-        sid:"d5_ret", n:"TPA 还车飞回 SFO", t:"13:45", brief:"UA 1094 · 16:25 → 19:27 PT",
-        leg:"开车 14 分钟去机场", kind:"plane", status:"ok",
+        sid:"d5_ulele", n:"Ulele 河边午餐（待确认）", t:"12:30", brief:"原订 12/31 · 建议改今天中午",
+        leg:"开车 4 分钟", kind:"food", status:"warn",
+        addr:"1810 N Highland Ave, Tampa, FL 33602",
+        pass:{label:"朋友已订 · 原 12/31", code:"待改期确认", warn:true},
+        photos:[A+"ulele.webp"],
+        tips:[
+          {warn:true, b:"改期说明", txt:"朋友已约 12/31 中午，因 12/31 改 10:30 南下赶 12:30 抱小鳄鱼，暂建议改到今天中午（12:00 到 12:30 均可，待确认）。电话 813-999-4952 或 OpenTable；备选改 1/2 晚 19:30 或 1/1 晚。"},
+          {b:"推荐点菜", txt:"Charbroiled Oysters 烤生蚝、Stone Crab 石蟹、Seafood Risotto 海鲜烩饭、Okra Fries 炸秋葵、Gator Hush Puppies。约 13:40 吃完出发去机场。"}
+        ]
+      },
+      {
+        sid:"d5_ret", n:"TPA 还车飞回 SFO", t:"13:55", brief:"UA 1094 · 16:25 → 19:27 PT",
+        leg:"13:40 出发 · 开车 14 分钟去机场", kind:"plane", status:"ok",
         addr:"Tampa International Airport, Tampa, FL",
         pass:{label:"返程航班", code:"UA 1094", copyable:true},
         tips:[
-          {b:"留足时间", txt:"预留加油、还车、解绑 SunPass 和假日安检时间。"},
+          {b:"留足时间", txt:"预留加油、还车、解绑 SunPass 和假日安检时间。当天 13:00 附近球场有 NFL 主场赛，加油避开 Dale Mabry。"},
           {warn:true, b:"回程天气", txt:"19:27 落地 SFO 约 13°C、89% 小雨，外套和折叠伞随身带。"}
         ]
       }
@@ -638,13 +684,13 @@ const DAYS = [
 
 const BOOKINGS = [
   {id:"bk_ss2", title:"改订 1/2 Silver Springs 透明船", when:"1/2 周六 11:00 到 13:00 · 5人 (2双1单)", cost:"$275 税前 + $2/人", status:"待改订", done:false, url:"https://fareharbor.com/embeds/book/silversprings/items/660103/availability/2016185681/book/?full-items=yes", note:"剩 12 条，24h 免费退"},
-  {id:"bk_ss1_cancel", title:"退掉已买的 1/1 Silver Springs", when:"原 1/1 11:00 场（24h 免费全退）", cost:"全额退款", status:"需退订", done:false, note:"先订好 1/2 再退 1/1（12/31 11:00 ET 前）"},
+  {id:"bk_ss1_cancel", title:"退掉已买的 1/1 Silver Springs", when:"原 1/1 11:00 场（24h 免费全退）", cost:"全额退款", status:"需退订", done:false, note:"12/31 11:00 ET 前，建议致电 352-261-5840（网页自助仅退礼卡）"},
   {id:"bk_lunch1", title:"清水湾海鲜午餐", when:"待核日期（放 1/1 11:15 最顺）", cost:"核对店名与时间", status:"待核", done:false, note:"放 1/1 去达利前最顺路"},
-  {id:"bk_ring", title:"海边豪宅 Ringling 1 楼", when:"12/31 周四 14:00 场 · 5人", cost:"$45 / 人", status:"待预订", done:false, url:"https://my.ringling.org/events?startDate=2026-12-31&endDate=2026-12-31", note:"17:00 关，无登塔团"},
-  {id:"bk_nye", title:"跨年晚餐 (12/31)", when:"12/31 周四 19:30 到 20:30 · 5人", cost:"Allelo $175/人等", status:"待预订", done:false, url:"https://www.opentable.com/", note:"手机开 OpenTable 查码头步行圈"},
+  {id:"bk_ring", title:"海边豪宅 Ringling 1 楼", when:"12/31 周四 建议 15:30 场 · 5人", cost:"$45 / 人", status:"待预订", done:false, url:"https://my.ringling.org/packages/flex/63320", note:"16:30 停入，17:00 关，无登塔团"},
+  {id:"bk_nye", title:"跨年晚餐 (12/31)", when:"12/31 周四 19:45 到 20:30 · 5人", cost:"Allelo $175/人等", status:"待预订", done:false, url:"https://www.opentable.com/", note:"手机开 OpenTable 查码头步行圈"},
   {id:"bk_dali", title:"达利博物馆门票", when:"1/1 周五 14:00 场 · 5人", cost:"$32 / 人", status:"待预订", done:false, url:"https://thedali.org/", note:"不退不换，停车 $10 刷卡"},
   {id:"bk_tss", title:"三姐妹泉木栈道", when:"1/2 周六 14:45 · 15:30 截票", cost:"$20 / 人", status:"待预订", done:false, url:"https://www.threesistersspringsvisitor.org/", note:"含免费小巴"},
-  {id:"bk_lunch2", title:"Ulele 河边午餐", when:"12/31 周四中午 · 已预约", cost:"核对具体几点", status:"已约", done:true, note:"离 5 号房仅 7 分钟"},
+  {id:"bk_lunch2", title:"Ulele 河边午餐（朋友已订）", when:"原订 12/31 中午 · 建议改 1/3 中午", cost:"813-999-4952", status:"待改期", done:false, note:"暂放 12:30（12:00 到 12:30 均可，待确认；备选 1/2 晚 19:30）"},
   {id:"bk_flt", title:"往返机票 UA 520 / UA 1094", when:"12/30 15:52 → 1/3 16:25", cost:"核对航班号", status:"待核", done:false, note:"SFO 直飞 TPA"}
 ];
 
@@ -658,7 +704,7 @@ const CHECKOUT_LIST = [
 
 const TODOS = [
   {id:"td1", t:"把 Silver Springs 11:00 从 1/1 改订 1/2", s:"先订好 1/2 再退已买的 1/1（12/31 11:00 ET 前免费退）"},
-  {id:"td3", t:"核对 12/31 Ulele 与清水湾海鲜的具体时间", s:"Ulele 建议 12:30 左右吃完出发；清水湾海鲜放 1/1 最顺"},
+  {id:"td3", t:"确认 Ulele 与清水湾海鲜改期", s:"Ulele 原订 12/31 中午，建议改 1/3 12:30（待确认）；清水湾海鲜放 1/1 最顺"},
   {id:"td4", t:"把航班号填进租车订单", s:"确认过零点柜台营业，避开 Fox"},
   {id:"td5", t:"12/30 提前出门去 SFO", s:"明天 98% 雷雨大风，多留 30 分钟"},
   {id:"td6", t:"1/1 顺手买 1/2 车上简餐", s:"上岸 13:00 直接边走边吃"}
@@ -675,7 +721,7 @@ const PACK = [
     {id:"pk5", t:"干裤子 + 拖鞋 + 袜子", s:"上岸 20 分钟换好再去三姐妹泉"},
     {id:"pk6", t:"偏光太阳镜", s:"看透水面反光、看清水底海牛鱼群"},
     {id:"pk7", t:"防风外套 + 手机防水袋", s:"1/2 几乎无风，清晨偏凉"},
-    {id:"pk8", t:"防晒霜 + 防蚊液", s:"非喷雾，下水前 30 分钟涂干免伤透明船"},
+    {id:"pk8", t:"防晒霜 + 防蚊液", s:"12/31 火烈鸟园也要带；划船用非喷雾，下水前 30 分钟涂干"},
     {id:"pk9", t:"轻便小坐垫或旧外套", s:"透明船硬塑料壳，垫一下腰更舒服"}
   ]},
   {g:"衣物（5 到 22°C 温差）", items:[
@@ -869,6 +915,22 @@ function openStopSheet(sid){
     ? `<a class="l3-btn-sec" href="${s.bookUrl}" target="_blank" rel="noopener">官网预订 ↗</a>`
     : (s.addr ? `<button type="button" class="l3-btn-sec" id="l3CopyAddr">复制地址</button>` : "");
 
+  const opts = s.options || [];
+  const optsHTML = opts.map(o => `
+    <div class="l3-opt">
+      <div class="l3-opt-imgs">${(o.photos||[]).map(p=>`<img src="${p}" alt="${o.name}">`).join("")}</div>
+      <div class="l3-opt-tag">${o.tag}</div>
+      <div class="l3-opt-name">${o.name}</div>
+      <div class="l3-opt-meta">${o.meta}</div>
+      <div class="l3-opt-desc">${o.desc}</div>
+      <div class="l3-opt-addr">${o.addr}</div>
+      <div class="l3-opt-acts">
+        <a class="l3-btn-pri" href="${mapsUrl(o.name + ' ' + o.addr)}" target="_blank" rel="noopener">${ico("nav",12)}<span>Maps 导航</span></a>
+        <a class="l3-btn-sec" href="tel:${o.tel.replace(/[^0-9]/g,'')}">致电 ${o.tel}</a>
+      </div>
+    </div>
+  `).join("");
+
   $("#stopSheet").innerHTML = `
     <div class="l3-grab"></div>
     <div class="l3-head">
@@ -878,12 +940,14 @@ function openStopSheet(sid){
       </div>
       <button type="button" class="l3-close" id="l3Close" aria-label="关闭">✕</button>
     </div>
-    ${gal}
-    <div class="l3-cta ${secBtn?'':'single'}">
-      <a class="l3-btn-pri" href="${navHref}" target="_blank" rel="noopener">${ico("nav",13)}<span>Google Maps 导航</span></a>
-      ${secBtn}
-    </div>
-    ${s.addr ? `<div class="l3-tip-card"><b>地址：</b>${s.addr}</div>` : ""}
+    ${opts.length ? optsHTML : `
+      ${gal}
+      <div class="l3-cta ${secBtn?'':'single'}">
+        <a class="l3-btn-pri" href="${navHref}" target="_blank" rel="noopener">${ico("nav",13)}<span>Google Maps 导航</span></a>
+        ${secBtn}
+      </div>
+      ${s.addr ? `<div class="l3-tip-card"><b>地址：</b>${s.addr}</div>` : ""}
+    `}
     ${(s.tips||[]).map(t=>`<div class="l3-tip-card ${t.warn?'warn':''}"><b>${t.b}：</b>${t.txt}</div>`).join("")}
   `;
   showSheet("#stopSheet");
@@ -960,7 +1024,7 @@ function renderBookings(){
 
   const cards = BOOKINGS.map(b=>{
     const done = state.bkDone[b.id] !== undefined ? state.bkDone[b.id] : b.done;
-    const pillCls = done ? "ok" : (b.status === "需退订" ? "warn" : "neutral");
+    const pillCls = done ? "ok" : ((b.status === "需退订" || b.status === "待改期") ? "warn" : "neutral");
     return `<div class="bk-card ${done?'is-done':''}">
       <div class="bk-head">
         <div>
