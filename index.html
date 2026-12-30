@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v2-20261229 -->
+<!-- tampa-mobile-v2r2-20261229 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -263,6 +263,31 @@ body.sheet-open .app{transform:scale(.97)}
 .pk-row.done .ck-sub{color:var(--ink-3)}
 .ck-txt{font-size:13.5px;font-weight:650;line-height:1.4}
 .ck-sub{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+button.pk-row{width:100%;border:0;border-bottom:1px solid #F4F1EB;background:transparent;text-align:left}
+#v-prep .pk-gc{color:var(--ink-2)}
+#v-prep .pk-row.done .ck-txt,#v-prep .pk-row.done .ck-sub{color:var(--ink-2)}
+.prep-seg button:focus-visible,button.pk-row:focus-visible,.ootd-btn:focus-visible,.ootd-close:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ootd-wrap{margin:14px 0 4px}
+.ootd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ootd-title{margin:0;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ootd-hint{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.ootd-note{margin:5px 0 11px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.ootd-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:3px 16px 4px}
+.ootd-rail::-webkit-scrollbar{display:none}
+.ootd-card{flex:0 0 148px;scroll-snap-align:start;min-width:0}
+.ootd-btn{display:block;width:100%;border:0;padding:0;border-radius:var(--radius-sm);overflow:hidden;background:var(--surface-2);cursor:pointer}
+.ootd-btn img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.ootd-cap{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.ootd-sub{margin-top:1px;font-size:12px;color:var(--ink-2);line-height:1.35}
+.pk-foot{margin-top:16px;padding:11px 13px;border-radius:var(--radius-sm);background:var(--surface-2);font-size:12px;line-height:1.55;color:var(--ink-2)}
+dialog.ootd-dlg{padding:0;border:0;border-radius:var(--radius);background:#FFFFFF;color:var(--ink);width:min(90vw,380px);max-width:min(92vw,400px);max-height:88dvh;overflow:hidden;box-shadow:var(--shadow-lg);margin:auto}
+dialog.ootd-dlg::backdrop{background:rgba(31,29,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ootd-dlg-media{position:relative;background:var(--surface-2)}
+.ootd-dlg-media img{display:block;width:100%;height:auto;max-height:68dvh;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.ootd-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font-size:16px;font-weight:700;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(31,29,26,.16)}
+.ootd-dlg-body{padding:12px 16px 15px}
+.ootd-dlg-t{margin:0;font-size:15px;font-weight:800;line-height:1.3;color:var(--ink)}
+.ootd-dlg-s{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
 
 /* Floating Dark Pill Dock (1:1 Hawaii) */
 .dock-wrap{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom,12px));z-index:70;display:flex;justify-content:center;pointer-events:none}
@@ -332,6 +357,18 @@ svg.i{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke
 <div class="l3-scrim" id="l3Scrim"></div>
 <section class="l3-sheet" id="stopSheet" aria-label="单站详情"></section>
 <section class="l3-sheet" id="infoSheet" aria-label="当日提醒与备选"></section>
+<dialog class="ootd-dlg" id="ootdDlg" aria-labelledby="ootdTitle" aria-describedby="ootdMeta">
+  <div class="ootd-dlg-in">
+    <div class="ootd-dlg-media">
+      <img id="ootdImg" alt="">
+      <button type="button" class="ootd-close" id="ootdClose" aria-label="关闭大图">✕</button>
+    </div>
+    <div class="ootd-dlg-body">
+      <h3 class="ootd-dlg-t" id="ootdTitle"></h3>
+      <p class="ootd-dlg-s" id="ootdMeta"></p>
+    </div>
+  </div>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -702,36 +739,49 @@ const CHECKOUT_LIST = [
   {id:"co5", t:"离开后发消息告诉 Andi", s:"如有用 BBQ 烤炉记得刷干净"}
 ];
 
+const OOTD = [
+  {src:A+"ootd_1.webp", cap:"短袖 + 手拎开衫", sub:"12月底 · 中午有太阳", meta:"小红书 2024/12/24 · 白天晒太阳穿短袖长裤很舒服，进阴凉处或刮风就套上外套。", alt:"12月底 Tampa 晴天街区穿搭：白色短袖配深蓝长裤，手臂搭着深色针织开衫"},
+  {src:A+"ootd_2.webp", cap:"白 T + 防风风衣", sub:"1月初 · 日落海边", meta:"小红书 2026/01/04 · 日落前后海边降温快，里面穿白色薄内搭，外面套宽松风衣挡风。", alt:"1月初 Tampa 日落海滩穿搭：白色内搭外披卡其绿宽松风衣，戴红色棒球帽"},
+  {src:A+"ootd_3.webp", cap:"毛衣 + 针织马甲", sub:"12/28 · 海边豪宅", meta:"小红书 2026/12/28 · 今年圣诞降温期刚拍，浅色针织叠穿配长裤，在粉色豪宅很出片。", alt:"12月28日粉色海边豪宅穿搭：浅粉毛衣叠穿米白针织马甲，配卡其长裤与遮阳帽"},
+  {src:A+"ootd_4.webp", cap:"薄长袖 + 阔腿裤", sub:"12月初 · 晴天白沙滩", meta:"小红书 2025/12/01 · 暖和的晴天午后穿薄长袖加长裤，白沙反光强记得戴墨镜。", alt:"12月初晴天白沙滩穿搭：浅黄条纹薄长袖配黑色阔腿长裤与墨镜"},
+  {src:A+"ootd_5.webp", cap:"防风外套挡海风", sub:"12/23 · 入夜海边", meta:"小红书 2026/12/23 · 博主提醒日落海边风很大；我们跨年夜体感 9°C，建议换薄羽绒或厚外套。", alt:"12月23日入夜海边穿搭：浅米色长袖防风外套"},
+  {src:A+"ootd_6.webp", cap:"深色长袖 + 长裤", sub:"12月底 · 划船 Kayak", meta:"小红书 2024/12/24 · 1/2 早上约 13°C，穿耐脏深色长袖长裤套救生衣，另带干裤子。", alt:"12月底划船穿搭：深色长袖针织外套套救生衣，配深蓝长裤，手持船桨"}
+];
+
 const TODOS = [
-  {id:"td1", t:"把 Silver Springs 11:00 从 1/1 改订 1/2", s:"先订好 1/2 再退已买的 1/1（12/31 11:00 ET 前免费退）"},
+  {id:"td1", t:"把 Silver Springs 11:00 从 1/1 改订 1/2", s:"12/30 打 352-261-5840；先订 1/2 再退 1/1（12/31 11:00 ET 前免费退）"},
   {id:"td3", t:"确认 Ulele 与清水湾海鲜改期", s:"Ulele 原订 12/31 中午，建议改 1/3 12:30（待确认）；清水湾海鲜放 1/1 最顺"},
-  {id:"td4", t:"把航班号填进租车订单", s:"确认过零点柜台营业，避开 Fox"},
-  {id:"td5", t:"12/30 提前出门去 SFO", s:"明天 98% 雷雨大风，多留 30 分钟"},
+  {id:"td4", t:"把航班号填进租车订单", s:"防 SFO 延误过零点关门；顺便问过路费日费（别盲买 SunPass Mini）"},
+  {id:"td5", t:"12/30 盯航班、提前去 SFO", s:"98% 雷雨大风易延误，多留时间；美东比加州快 3 小时"},
+  {id:"td7", t:"对一下行李大小 & 填划船 Waiver", s:"5 人坐 SUV 别都带大箱；订好船后提前填邮件里的免责书"},
   {id:"td6", t:"1/1 顺手买 1/2 车上简餐", s:"上岸 13:00 直接边走边吃"}
 ];
 
 const PACK = [
-  {g:"随身必带", items:[
-    {id:"pk1", t:"驾照 / 有效 ID", s:"取车和 Silver Springs 划船签到都要查"},
-    {id:"pk2", t:"信用卡 & 少量现金", s:"达利停车仅刷卡；公园门票 $2/人"},
-    {id:"pk3", t:"薄羽绒 + 围巾", s:"TPA 落地 6°C、跨年零点体感 9°C"},
-    {id:"pk4", t:"折叠伞", s:"往返 SFO 都有 90% 左右降水"}
+  {g:"从加州必带", items:[
+    {id:"pk1", t:"REAL ID 驾照 / 护照", s:"登机、取车、划船都要；没 REAL ID 带护照"},
+    {id:"pk2", t:"实体信用卡 & 少量现金", s:"海边豪宅不支持 Amex 碰一碰；现金备小费"},
+    {id:"pk15", t:"国家公园年票 / 学生证（如有）", s:"年票三姐妹泉最多 4 人各减 $5（以现场为准）"},
+    {id:"pk14", t:"晕车药", s:"SFO 大风起降易颠簸，1/2 开车 4.9 小时"},
+    {id:"pk4", t:"折叠伞", s:"SFO 往返都下雨，和厚外套一起随身别托运"}
   ]},
-  {g:"划船与海边 (1/2)", items:[
-    {id:"pk5", t:"干裤子 + 拖鞋 + 袜子", s:"上岸 20 分钟换好再去三姐妹泉"},
-    {id:"pk6", t:"偏光太阳镜", s:"看透水面反光、看清水底海牛鱼群"},
-    {id:"pk7", t:"防风外套 + 手机防水袋", s:"1/2 几乎无风，清晨偏凉"},
-    {id:"pk8", t:"防晒霜 + 防蚊液", s:"12/31 火烈鸟园也要带；划船用非喷雾，下水前 30 分钟涂干"},
-    {id:"pk9", t:"轻便小坐垫或旧外套", s:"透明船硬塑料壳，垫一下腰更舒服"}
+  {g:"衣服与鞋", items:[
+    {id:"pk3", t:"防风厚外套 / 薄羽绒", s:"晚上冷、风大（落地体感 3°C，跨年夜 9°C）"},
+    {id:"pk12", t:"白天披的外套（1 到 2 件）", s:"开衫或风衣，室外随时披，拍照不重样"},
+    {id:"pk10", t:"短袖 / 薄内搭 & 浅色衣服", s:"室内和中午穿；12/31 粉色美术馆穿浅色出片"},
+    {id:"pk11", t:"好走的平底鞋 / 运动鞋", s:"豪宅石子路多、跨年要久站，别穿高跟"},
+    {id:"pk16", t:"室内拖鞋", s:"民宿没配拖鞋，夜里地板凉"}
   ]},
-  {g:"衣物（5 到 22°C 温差）", items:[
-    {id:"pk10", t:"浅色单衣 / 拍照穿搭", s:"12/31 豪宅和 1/1 达利很出片"},
-    {id:"pk11", t:"好走的鞋", s:"达利、Ringling、市集步行多"},
-    {id:"pk12", t:"卫衣 / 毛衣叠穿", s:"早晚冷、中午晒"}
+  {g:"1/2 划船 Kayak", items:[
+    {id:"pk7", t:"手机防水袋", s:"划船防溅水，最好带挂绳防掉河里"},
+    {id:"pk17", t:"凉拖 / 洞洞鞋（能沾水的鞋）", s:"透明船要脱鞋、上下船会湿，洞洞鞋最稳"},
+    {id:"pk5", t:"旧深色长裤 + 干裤子袜子", s:"裤子会湿、别穿白裤子；顺手带条擦脚巾"},
+    {id:"pk18", t:"自己的水壶 / 保温杯", s:"Silver Springs 禁带一次性瓶装水上河"},
+    {id:"pk6", t:"墨镜（最好偏光）& 防晒防蚊", s:"看清水底海牛；防蚊用非喷雾，随身限 100ml"}
   ]},
-  {g:"实用小物", items:[
-    {id:"pk13", t:"充电宝 + 车载充电线", s:"全天导航和拍照"},
-    {id:"pk14", t:"晕车药", s:"备着以防 1/2 开车 4.9 小时"}
+  {g:"随身小物", items:[
+    {id:"pk19", t:"小斜挎包 & 耳机", s:"达利禁双肩包；免费语音导览需自带耳机"},
+    {id:"pk13", t:"充电宝 & 充电线", s:"冷风拍烟花掉电快，充电宝随身别托运"}
   ]}
 ];
 
@@ -1133,27 +1183,59 @@ function renderBookings(){
   }));
 }
 
-function renderPrep(){
+let lastOotdBtn = null;
+(function initOotdDlg(){
+  const dlg = $("#ootdDlg");
+  if(!dlg) return;
+  $("#ootdClose").addEventListener("click", ()=> dlg.close());
+  dlg.addEventListener("click", e=>{ if(e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", ()=>{
+    if(lastOotdBtn && lastOotdBtn.isConnected) lastOotdBtn.focus({preventScroll:true});
+  });
+})();
+
+function renderPrep(keep){
   const isTodo = state.prepTab === "todo";
+  const prevY = keep ? window.scrollY : null;
+  const prevRail = keep ? ($("#v-prep .ootd-rail")?.scrollLeft ?? 0) : 0;
+  const ootdHtml = `
+    <section class="ootd-wrap" aria-label="12 月底 Tampa 穿搭参考">
+      <div class="ootd-head">
+        <h2 class="ootd-title">12 月底怎么穿</h2>
+        <span class="ootd-hint">小红书实拍 · 点图放大</span>
+      </div>
+      <p class="ootd-note">室内或中午晒太阳穿短袖，室外披外套。晚上冷、海风大，落地体感 3°C、跨年夜 9°C，记得带厚外套。</p>
+      <div class="ootd-rail">
+        ${OOTD.map((o,i)=>`
+          <div class="ootd-card">
+            <button type="button" class="ootd-btn" data-ootd="${i}" aria-haspopup="dialog" aria-label="放大查看：${o.cap}（${o.sub}）">
+              <img src="${o.src}" alt="${o.alt}" width="720" height="960" loading="eager" decoding="async">
+            </button>
+            <div class="ootd-cap">${o.cap}</div>
+            <div class="ootd-sub">${o.sub}</div>
+          </div>`).join("")}
+      </div>
+    </section>`;
   const body = isTodo
     ? TODOS.map(it=>{
         const done = !!state.checks[it.id];
-        return `<div class="pk-row ${done?'done':''}" data-ck="${it.id}">
-          <span class="ck-box">${done?'✓':''}</span>
-          <div><div class="ck-txt">${it.t}</div><div class="ck-sub">${it.s}</div></div>
-        </div>`;
+        return `<button type="button" class="pk-row ${done?'done':''}" role="checkbox" aria-checked="${done}" data-ck="${it.id}">
+          <span class="ck-box" aria-hidden="true">${done?'✓':''}</span>
+          <span><span class="ck-txt" style="display:block">${it.t}</span><span class="ck-sub" style="display:block">${it.s}</span></span>
+        </button>`;
       }).join("")
-    : PACK.map(gr=>{
+    : ootdHtml + PACK.map(gr=>{
         const n = gr.items.filter(x => state.checks[x.id]).length;
         return `<div class="pk-g"><span>${gr.g}</span><span class="pk-gc">${n} / ${gr.items.length}</span></div>` +
           gr.items.map(it=>{
             const done = !!state.checks[it.id];
-            return `<div class="pk-row ${done?'done':''}" data-ck="${it.id}">
-              <span class="ck-box">${done?'✓':''}</span>
-              <div><div class="ck-txt">${it.t}</div><div class="ck-sub">${it.s}</div></div>
-            </div>`;
+            return `<button type="button" class="pk-row ${done?'done':''}" role="checkbox" aria-checked="${done}" data-ck="${it.id}">
+              <span class="ck-box" aria-hidden="true">${done?'✓':''}</span>
+              <span><span class="ck-txt" style="display:block">${it.t}</span><span class="ck-sub" style="display:block">${it.s}</span></span>
+            </button>`;
           }).join("");
-      }).join("");
+      }).join("") +
+      `<p class="pk-foot">不用带：加州 FasTrak（佛州不能用）。民宿已有吹风机、洗发护发、沐浴露、洗衣烘干机、熨斗、热水壶；记得自备牙刷牙膏。</p>`;
 
   $("#v-prep").innerHTML = `
     <div class="top-row">
@@ -1164,10 +1246,31 @@ function renderPrep(){
       <button type="button" data-pt="pack" aria-pressed="${!isTodo}">打包清单</button>
     </div>
     <div>${body}</div>`;
+  if(keep){
+    const rail = $("#v-prep .ootd-rail");
+    if(rail && prevRail) rail.scrollLeft = prevRail;
+    if(prevY !== null) window.scrollTo(0, prevY);
+  }
   $$("[data-pt]").forEach(b => b.addEventListener("click", ()=>{ state.prepTab = b.dataset.pt; renderPrep(); }));
   $("#v-prep").querySelectorAll("[data-ck]").forEach(r => r.addEventListener("click", ()=>{
-    state.checks[r.dataset.ck] = !state.checks[r.dataset.ck];
-    save("tampa2027_ck_v1", state.checks); renderPrep();
+    const id = r.dataset.ck;
+    state.checks[id] = !state.checks[id];
+    save("tampa2027_ck_v1", state.checks);
+    renderPrep(true);
+    $("#v-prep").querySelector(`[data-ck="${id}"]`)?.focus({preventScroll:true});
+  }));
+  $("#v-prep").querySelectorAll("[data-ootd]").forEach(b => b.addEventListener("click", ()=>{
+    const o = OOTD[Number(b.dataset.ootd)];
+    const dlg = $("#ootdDlg");
+    if(!o || !dlg) return;
+    lastOotdBtn = b;
+    const img = $("#ootdImg");
+    img.src = o.src;
+    img.alt = o.alt;
+    $("#ootdTitle").textContent = o.cap;
+    $("#ootdMeta").textContent = o.meta;
+    dlg.showModal();
+    $("#ootdClose").focus({preventScroll:true});
   }));
 }
 
