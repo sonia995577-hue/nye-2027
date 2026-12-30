@@ -1,15 +1,28 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v2r3-20261229 -->
+<!-- tampa-mobile-v2r4-20261229 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tampa 跨年">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FFFFFF">
 <title>Tampa 跨年 · 行程伴侣</title>
+<link rel="manifest" href="tampa_2027.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="tampa_2027_mobile_assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="tampa_2027_mobile_assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tampa_2027_mobile_assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tampa 跨年 · 行程伴侣">
+<meta property="og:description" content="12/30 至 1/3 · 5 天 4 晚行程、地图、预订与行前准备">
+<meta property="og:image" content="https://sonia995577-hue.github.io/nye-2027/tampa_2027_mobile_assets/og_cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sonia995577-hue.github.io/nye-2027/tampa_2027_mobile_assets/og_cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -65,8 +78,12 @@ body.sheet-open .app{transform:scale(.97)}
 
 /* Pure-White Borderless Plush Hero */
 .s1-open-art{position:relative;margin:-2px -16px 6px;background:#FFFFFF;user-select:none}
-.s1-art-stage{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;background:#FFFFFF;display:grid;place-items:center}
-.s1-art-stage img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;animation:heroFloat 5.2s ease-in-out infinite}
+.s1-art-stage{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;background:#FFFFFF;overflow:hidden}
+.s1-art-stage img,.s1-loop-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#FFFFFF}
+.s1-loop-vid{opacity:0;pointer-events:none;transition:opacity .25s ease}
+.s1-loop-vid.is-playing{opacity:1}
+.s1-loop-vid::-webkit-media-controls,.s1-loop-vid::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+@media (prefers-reduced-motion:reduce){.s1-loop-vid{display:none!important}}
 
 /* Coral Vertical Spine & Day Cards (1:1 Hawaii Style 1) */
 .s1-spine{position:relative;padding-left:18px;display:flex;flex-direction:column;gap:11px;margin-top:6px}
@@ -836,11 +853,44 @@ function dayRouteStops(d){
   return qs;
 }
 
+function resumeHeroVideo(){
+  const vid = $("#heroLoopVid");
+  if(!vid) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    vid.pause();
+    vid.classList.remove("is-playing");
+    return;
+  }
+  if($("#v-trips")?.hidden || document.hidden) return;
+  if(!vid.paused && vid.readyState >= 2){ vid.classList.add("is-playing"); return; }
+  vid.muted = true;
+  const p = vid.play();
+  if(p && p.catch) p.catch(()=> vid.classList.remove("is-playing"));
+}
+function initHeroVideo(){
+  const vid = $("#heroLoopVid");
+  if(!vid) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    vid.removeAttribute("autoplay");
+    vid.removeAttribute("src");
+    vid.load();
+    return;
+  }
+  vid.addEventListener("playing", ()=> vid.classList.add("is-playing"));
+  vid.addEventListener("pause", ()=> vid.classList.remove("is-playing"));
+  vid.addEventListener("error", ()=> vid.classList.remove("is-playing"));
+  resumeHeroVideo();
+  document.addEventListener("WeixinJSBridgeReady", resumeHeroVideo, {once:true});
+  document.addEventListener("touchstart", resumeHeroVideo, {once:true, passive:true});
+}
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) resumeHeroVideo(); });
+
 function renderHome(){
   $("#homeBody").innerHTML = `
     <div class="s1-open-art">
       <div class="s1-art-stage">
-        <img src="${A}hero_a.jpg" alt="Tampa 跨年 2.5D 插画">
+        <img class="s1-hero-still" src="${A}hero_loop_poster.jpg" alt="Tampa 跨年 2.5D 毛毡小岛插画">
+        <video class="s1-loop-vid" id="heroLoopVid" src="${A}hero_loop.mp4" poster="${A}hero_loop_poster.jpg" autoplay loop muted playsinline webkit-playsinline x5-playsinline preload="auto" aria-hidden="true"></video>
       </div>
     </div>
     <div class="s1-spine">${DAYS.map((d,i)=>`
@@ -858,6 +908,7 @@ function renderHome(){
       </button>
     `).join("")}</div>`;
   $$(".s1-row").forEach(btn => btn.addEventListener("click", ()=> openDay(btn.dataset.day)));
+  initHeroVideo();
 }
 
 function openDay(id){
@@ -966,7 +1017,7 @@ function openDay(id){
     }
   });
 
-  $("#dvBack").addEventListener("click", ()=>{ dv.hidden = true; $("#v-trips").hidden = false; state.dayId = null; window.scrollTo({top:0}); });
+  $("#dvBack").addEventListener("click", ()=>{ dv.hidden = true; $("#v-trips").hidden = false; state.dayId = null; resumeHeroVideo(); window.scrollTo({top:0}); });
   $$("#dvStrip .dv-dp").forEach(b => b.addEventListener("click", ()=> openDay(b.dataset.sw)));
   dv.querySelectorAll("[data-cp]").forEach(b => b.addEventListener("click", e=>{ e.stopPropagation(); copyText(b.dataset.cp); }));
   dv.querySelectorAll("[data-open-sid]").forEach(b => b.addEventListener("click", ()=> openStopSheet(b.dataset.openSid)));
@@ -1297,6 +1348,7 @@ function switchTab(tab){
   ["trips","day","map","bookings","prep"].forEach(v => $("#v-"+v).hidden = true);
   $("#v-"+tab).hidden = false;
   $$(".dock-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  if(tab === "trips") resumeHeroVideo();
   if(tab === "map") renderMap();
   if(tab === "bookings") renderBookings();
   if(tab === "prep") renderPrep();
