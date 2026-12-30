@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v2r8-20261229 -->
+<!-- tampa-mobile-v2r9-20261229 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -622,15 +622,34 @@ body.sheet-open .app{transform:scale(.97)}
 .acc-body p{margin:0 0 7px}
 .acc-body p:last-child{margin:0}
 
+.acc-box summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:16px}
 .bk-card{background:#fff;border-radius:18px;padding:12px 14px;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:9px}
-.bk-card.is-done{border-color:rgba(21,128,61,.25);background:#F8FDF9}
 .bk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .bk-title{font-size:14px;font-weight:750;line-height:1.3}
 .bk-when{font-size:12px;color:var(--ink-2);margin-top:2px}
 .bk-detail{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);font-size:12px;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bk-link{color:var(--ink);font-weight:750;text-decoration:underline;text-underline-offset:2px}
-.bk-toggle{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
-.bk-card.is-done .bk-toggle{background:var(--ok);border-color:var(--ok);color:#fff}
+.bk-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.bk-toggle{position:relative;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease)}
+.bk-toggle::after{content:"";position:absolute;inset:-6px -2px}
+.bk-toggle:hover{background:#F4F3EF}
+.bk-toggle:active{background:#ECEAE4}
+.bk-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.done-fold{margin-top:12px;box-shadow:none}
+.done-fold summary{font-size:13px;font-weight:700;color:var(--ink-2)}
+.done-fold .fold-hint{font-size:12px;font-weight:600;color:var(--ink-2)}
+.done-fold .fold-hint::before{content:"展开 ›"}
+.done-fold[open] .fold-hint::before{content:"收起"}
+.done-fold .acc-body{padding:0 14px 4px}
+.bk-done-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #F0EDE6}
+.bk-done-main{min-width:0;flex:1}
+.bk-done-t{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.bk-done-s{font-size:12px;color:var(--ink-2);line-height:1.45;margin-top:2px}
+.bk-done-act{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.bk-done-act .bk-link{font-size:11.5px}
+.done-fold .acc-body button.pk-row:first-child{border-top:1px solid #F0EDE6}
+.done-fold .acc-body button.pk-row:last-child{border-bottom:0}
+.done-empty{margin:4px 0 8px;padding:16px 14px;border-radius:16px;background:var(--surface-2);font-size:13px;color:var(--ink-2);text-align:center}
 
 .prep-seg{display:flex;gap:6px;margin:12px 0 10px}
 .prep-seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -1032,27 +1051,25 @@ const DAYS = [
     drive:"4.9h", wx:"全晴 0% 雨 · 几乎无风", sun:"17:44",
     icon:A+"clay_manatee.png",
     chips:["11:00 透明船","14:45 三姐妹","19:15 晚餐"],
-    whisper:"4 家预报风最小的一天 · 记得把 1/1 船票改订 1/2",
+    whisper:"4 家预报风最小的一天 · 11:00 透明船已订",
     cautions:[
       "1/2 是全趟风最小（3.9 km/h）、水面最透的一天。清晨可能有薄雾，开车注意慢点。",
-      "你们已买 1/1 11:00 的 Silver Springs 官方票，12/30 早上致电 352-261-5840 改订/退订（12/31 11:00 美东前，勿点线上自助退礼品卡）。",
       "右手有旧伤的朋友排进双人船，和体力最好的人搭档，下水要直桨（减少转腕）。",
-      "08:30 出门赶 10:30 签到（已定官方 11:00 团，车程约 2 小时，留足停车与签到时间）。"
+      "08:30 出门赶 10:30 签到（已订官方 11:00 团，车程约 2 小时，留足停车与签到时间）。"
     ],
     eat:"午餐：13:00 上岸后车上吃自带简餐。晚餐（待定）：约 17:52 到家轮流洗澡换衣后，19:00 到 19:30 吃晚饭；暂列备选 Yummy House 米其林推荐粤菜总店（离住处 4 分钟，813-237-3838）。",
     stops:[
       {
         sid:"d4_ss", n:"Silver Springs 官方全透明船", t:"11:00", brief:"2 小时跟团 · 10:30 签到 · $275/5人",
         leg:"从 5 号房出发 · 117 分钟 (98.7 mi)", legWarn:"08:30 出门",
-        kind:"water", status:"warn",
+        kind:"water", status:"ok",
         en:"Silver Springs State Park", addr:"5656 E Silver Springs Blvd, Silver Springs, FL 34488",
-        bookUrl:"https://fareharbor.com/embeds/book/silversprings/items/660103/availability/2016185681/book/?full-items=yes",
-        pass:{label:"需从 1/1 改订 1/2", code:"$275 · 剩 12 条", warn:true},
+        pass:{label:"已订 · 1/2 11:00", code:"$275 · 10:30 签到"},
         photos:[A+"ss_kayak.jpg", A+"ss_single.jpg"],
         tips:[
           {b:"整船全透明", txt:"公园官方团单双人都是 Crystal Clear 全透明。1/2 几乎无风，划起来最省力。"},
           {warn:true, b:"分船与限重", txt:"右手旧伤朋友坐双人船搭体力最好的人；双人船限重 400 磅。"},
-          {b:"改票提醒", txt:"另付公园门票 $2/人；已买的 1/1 11:00 需在 12/31 11:00 美东前致电 352-261-5840 退改（勿点线上自助退礼品卡）。"}
+          {b:"入园与签到", txt:"已订 1/2 11:00 场（10:30 签到，带证件并提前填好邮件里的免责书）；另付公园门票 $2/人，禁带一次性瓶装水上河。客服 352-261-5840。"}
         ]
       },
       {
@@ -1144,12 +1161,11 @@ const DAYS = [
 ];
 
 const BOOKINGS = [
-  {id:"bk_ss2", title:"改订 1/2 Silver Springs 透明船", when:"1/2 周六 11:00 到 13:00 · 5人 (2双1单)", cost:"$275 税前 + $2/人", status:"待改订", done:false, url:"https://fareharbor.com/embeds/book/silversprings/items/660103/availability/2016185681/book/?full-items=yes", note:"剩 12 条，24h 免费退"},
-  {id:"bk_ss1_cancel", title:"退掉已买的 1/1 Silver Springs", when:"原 1/1 11:00 场（24h 免费全退）", cost:"全额退款", status:"需退订", done:false, note:"12/31 11:00 ET 前，建议致电 352-261-5840（网页自助仅退礼卡）"},
   {id:"bk_ring", title:"海边豪宅 Ringling 1 楼", when:"12/31 周四 建议 15:30 场 · 5人", cost:"$45 / 人", status:"待预订", done:false, url:"https://my.ringling.org/packages/flex/63320", note:"16:30 停入，16:35 走赶日落，无登塔团"},
   {id:"bk_nye", title:"跨年晚餐 (12/31)", when:"12/31 周四 建议 20:00 后 · 5人", cost:"Isu $165 / Fortu $175 等", status:"待预订", done:false, url:"https://www.opentable.com/", note:"看完 Siesta 日落北上，码头步行圈"},
   {id:"bk_dali", title:"达利博物馆门票", when:"1/1 周五 14:00 场 · 5人", cost:"$32 / 人", status:"待预订", done:false, url:"https://thedali.org/", note:"不退不换，停车 $10 刷卡；可选 15:30 光影 +$15"},
   {id:"bk_meals", title:"1/1 午晚餐 & 1/2 晚餐", when:"1/1 午 12:15 / 晚 18:45 · 1/2 晚 19:15", cost:"5 人 · 餐厅待定", status:"待预订", done:false, note:"1/1 午在达利附近；1/2 晚暂列 Yummy House 备选"},
+  {id:"bk_ss2_ok", title:"Silver Springs 官方透明船", when:"1/2 周六 11:00 到 13:00 · 5人 (2双1单)", cost:"$275 税前 + $2/人", status:"已订", done:true, note:"10:30 签到，提前填免责书"},
   {id:"bk_tss", title:"三姐妹泉木栈道", when:"1/2 周六 14:45 · 15:30 截票", cost:"$20 / 人", status:"待预订", done:false, url:"https://www.threesistersspringsvisitor.org/", note:"含免费小巴"},
   {id:"bk_lunch2", title:"Ulele 河边午餐（已改期）", when:"1/3 周日 · 具体时间待核（暂排 12:30）", cost:"813-999-4952", status:"待核时间", done:false, note:"朋友已从 12/31 改期到 1/3，出发前核对几点"},
   {id:"bk_flt", title:"往返机票 UA 520 / UA 1094", when:"12/30 15:52 → 1/3 16:25", cost:"核对航班号", status:"待核", done:false, note:"SFO 直飞 TPA"}
@@ -1173,11 +1189,10 @@ const OOTD = [
 ];
 
 const TODOS = [
-  {id:"td1", t:"把 Silver Springs 11:00 从 1/1 改订 1/2", s:"12/30 打 352-261-5840；先订 1/2 再退 1/1（12/31 11:00 ET 前免费退）"},
   {id:"td3", t:"核对 Ulele 时间 & 敲定 4 顿待定餐", s:"Ulele 已改 1/3（核几点）；待定 12/31 晚（20:00 后）、1/1 午晚、1/2 晚"},
   {id:"td4", t:"把航班号填进租车订单", s:"防 SFO 延误过零点关门；顺便问过路费日费（别盲买 SunPass Mini）"},
   {id:"td5", t:"12/30 盯航班、提前去 SFO", s:"98% 雷雨大风易延误，多留时间；美东比加州快 3 小时"},
-  {id:"td7", t:"对一下行李大小 & 填划船 Waiver", s:"5 人坐 SUV 别都带大箱；订好船后提前填邮件里的免责书"},
+  {id:"td7", t:"对一下行李大小 & 填划船 Waiver", s:"5 人坐 SUV 别都带大箱；提前填好 1/2 划船邮件里的免责书"},
   {id:"td6", t:"1/1 顺手买 1/2 车上简餐", s:"上岸 13:00 直接边走边吃"}
 ];
 
@@ -1806,7 +1821,7 @@ const MAP_DAYS = [
     ovTitle:"Silver Springs & 三姐妹泉", ovSub:"1/2 周六 · 往北看海牛环线 · 约 4.9h",
     nodes:[
       {key:"HOME", isHome:true, label:"5 号房", time:"08:30", name:"5 号房出发", sub:"按官方 11:00 团 · 留足签到", sid:"d1_home", addr:HOME_ADDR, q:HOME_Q, rDir:"l", rOff:[-14,0], rOffZ:11.5},
-      {key:"SS", num:"1", label:"Silver Springs", time:"11:00", name:"Silver Springs 官方透明船", sub:"开车 90 到 130 分 · 12/30 电话改期", sid:"d4_ss", addr:"5656 E Silver Springs Blvd, Silver Springs, FL 34488", rDir:"t"},
+      {key:"SS", num:"1", label:"Silver Springs", time:"11:00", name:"Silver Springs 官方透明船", sub:"开车 90 到 130 分 · 已订 · 10:30 签到", sid:"d4_ss", addr:"5656 E Silver Springs Blvd, Silver Springs, FL 34488", rDir:"t"},
       {key:"TSS", num:"2", label:"三姐妹泉", time:"14:45", name:"三姐妹泉木栈道看海牛", sub:"开车 65 到 110 分 · 15:30 截票", sid:"d4_tss", addr:((DAYS.flatMap(x=>x.stops||[]).find(s=>s.sid==="d4_tss")||{}).addr || "917 Three Sisters Springs Trail, FL 34429"), rDir:"l"},
       {key:"YH", num:"3", label:"Yummy House", time:"19:15", name:"Yummy House 粤菜（待定）", sub:"回程 70 到 110 分 · 洗澡后吃", sid:"d4_yh", addr:"2620 E Hillsborough Ave, Tampa, FL 33610", rDir:"r", rOff:[16,0], rOffZ:11.5},
     ],
@@ -2993,7 +3008,10 @@ function renderMap(refit=true, animate=false, pop=false){
 }
 
 
-function renderBookings(){
+function renderBookings(keep){
+  const prevY = keep ? window.scrollY : null;
+  const openIds = keep ? new Set([...document.querySelectorAll("#v-bookings details[id][open]")].map(d => d.id)) : new Set();
+  const isBkDone = b => state.bkDone[b.id] !== undefined ? !!state.bkDone[b.id] : !!b.done;
   const coHTML = CHECKOUT_LIST.map(it=>{
     const done = !!state.checks[it.id];
     return `<div class="pk-row ${done?'done':''}" data-ck="${it.id}">
@@ -3002,26 +3020,44 @@ function renderBookings(){
     </div>`;
   }).join("");
 
-  const cards = BOOKINGS.map(b=>{
-    const done = state.bkDone[b.id] !== undefined ? state.bkDone[b.id] : b.done;
-    const pillCls = done ? "ok" : ((b.status === "需退订" || b.status === "待改期") ? "warn" : "neutral");
-    return `<div class="bk-card ${done?'is-done':''}">
+  const active = BOOKINGS.filter(b => !isBkDone(b));
+  const doneList = BOOKINGS.filter(isBkDone);
+  const cards = active.length ? active.map(b=>{
+    const pillCls = (b.status === "需退订" || b.status === "待改期") ? "warn" : "neutral";
+    return `<div class="bk-card">
       <div class="bk-head">
         <div>
           <div class="bk-title">${b.title}</div>
           <div class="bk-when">${b.when}</div>
         </div>
-        <span class="f-pill ${pillCls}">${done?'已完成':b.status}</span>
+        <span class="f-pill ${pillCls}">${b.status}</span>
       </div>
       <div class="bk-detail">
         <span>${b.cost} · ${b.note}</span>
         <span style="display:inline-flex;gap:8px;align-items:center">
           ${b.url ? `<a class="bk-link" href="${b.url}" target="_blank" rel="noopener">打开 ↗</a>` : ""}
-          <button type="button" class="bk-toggle" data-bk="${b.id}">${done?'已确认':'标记完成'}</button>
+          <button type="button" class="bk-toggle" data-bk="${b.id}" aria-label="${escAttr('标记完成 ' + b.title)}">标记完成</button>
         </span>
       </div>
     </div>`;
-  }).join("");
+  }).join("") : `<p class="done-empty">全部都搞定啦。</p>`;
+
+  const doneFold = doneList.length ? `
+    <details class="acc-box done-fold" id="bkDoneFold"${openIds.has("bkDoneFold") ? " open" : ""}>
+      <summary><span>已完成 · ${doneList.length} 项</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <div class="acc-body">${doneList.map(b=>`
+        <div class="bk-done-row">
+          <div class="bk-done-main">
+            <div class="bk-done-t">${b.title}</div>
+            <div class="bk-done-s">${b.when}</div>
+            <div class="bk-done-s">${b.cost} · ${b.note}</div>
+          </div>
+          <div class="bk-done-act">
+            <button type="button" class="bk-toggle" data-bk="${b.id}" aria-label="${escAttr('恢复 ' + b.title)}">恢复</button>
+            ${b.url ? `<a class="bk-link" href="${b.url}" target="_blank" rel="noopener">打开 ↗</a>` : ""}
+          </div>
+        </div>`).join("")}</div>
+    </details>` : "";
 
   $("#v-bookings").innerHTML = `
     <div class="top-row">
@@ -3073,7 +3109,7 @@ function renderBookings(){
       </div>
     </div>
 
-    <details class="acc-box">
+    <details class="acc-box" id="bkAccStay"${openIds.has("bkAccStay") ? " open" : ""}>
       <summary><span>停车与入住提醒</span><span style="color:var(--ink-3);font-size:12px">展开 ›</span></summary>
       <div class="acc-body">
         <p><b>停车：</b>优先停侧面 E Frierson Ave 车库前车道，也可停 Suwanee 门前路边（顺向停）。门前 5 分钟停车牌子可忽略，房东确认仅防餐厅食客。</p>
@@ -3082,11 +3118,11 @@ function renderBookings(){
         <p><b>联系房东：</b>优先发 Airbnb 站内信（平均 10 分钟回）。备选电话 Pete 813-601-3825。最近医院 St. Joseph's Hospital。</p>
       </div>
     </details>
-    <details class="acc-box">
+    <details class="acc-box" id="bkAccCo"${openIds.has("bkAccCo") ? " open" : ""}>
       <summary><span>退房清单（1/3 11:00 前）</span><span style="color:var(--ink-3);font-size:12px">展开 ›</span></summary>
       <div class="acc-body">${coHTML}</div>
     </details>
-    <details class="acc-box">
+    <details class="acc-box" id="bkAccFood"${openIds.has("bkAccFood") ? " open" : ""}>
       <summary><span>步行早餐与房东手册</span><span style="color:var(--ink-3);font-size:12px">展开 ›</span></summary>
       <div class="acc-body">
         <p><b>La Segunda Bakery</b>（5150 N Florida Ave，古巴面包）· <b>Spaddy's Coffee</b>（5206 N Florida Ave）· <b>Chocolate Pi</b>（5207 N Florida Ave），三家都走路可达。</p>
@@ -3094,18 +3130,36 @@ function renderBookings(){
       </div>
     </details>
 
-    <div class="sec-label"><span>航班与门票订单</span><span>${BOOKINGS.length} 项</span></div>
-    ${cards}`;
+    <div class="sec-label"><span>航班与门票订单</span><span>${active.length ? active.length + " 项待办" : "全部完成"}</span></div>
+    ${cards}${doneFold}`;
 
+  if(keep && prevY !== null) window.scrollTo(0, prevY);
   $("#v-bookings").querySelectorAll("[data-cp]").forEach(b => b.addEventListener("click", ()=> copyText(b.dataset.cp, b.dataset.cpLbl || "已复制", b)));
   $("#v-bookings").querySelectorAll("[data-ck]").forEach(r => r.addEventListener("click", ()=>{
     state.checks[r.dataset.ck] = !state.checks[r.dataset.ck];
-    save("tampa2027_ck_v1", state.checks); renderBookings();
+    save("tampa2027_ck_v1", state.checks); renderBookings(true);
   }));
   $("#v-bookings").querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", ()=>{
-    const cur = state.bkDone[b.dataset.bk] !== undefined ? state.bkDone[b.dataset.bk] : BOOKINGS.find(x=>x.id===b.dataset.bk).done;
-    state.bkDone[b.dataset.bk] = !cur;
-    save("tampa2027_bk_v1", state.bkDone); renderBookings();
+    const hadFv = b.matches(":focus-visible");
+    const id = b.dataset.bk;
+    const item = BOOKINGS.find(x => x.id === id);
+    if(!item) return;
+    const cur = isBkDone(item);
+    const next = !cur;
+    const scope = cur ? "#bkDoneFold [data-bk]" : "#v-bookings .bk-card [data-bk]";
+    const sibs = [...document.querySelectorAll(scope)].map(el => el.dataset.bk);
+    const idx = sibs.indexOf(id);
+    const nextId = sibs[idx + 1] || sibs[idx - 1] || null;
+    state.bkDone[id] = next;
+    save("tampa2027_bk_v1", state.bkDone);
+    renderBookings(true);
+    toast(next ? "已收进底部「已完成」" : "已移回待办");
+    if(hadFv){
+      const target = (nextId && $(`#v-bookings [data-bk="${nextId}"]`))
+        || (next ? $("#bkDoneFold summary") : $(`#v-bookings [data-bk="${id}"]`))
+        || $("#v-bookings .bk-card [data-bk]");
+      target?.focus({preventScroll:true});
+    }
   }));
 }
 
@@ -3124,6 +3178,7 @@ function renderPrep(keep){
   const isTodo = state.prepTab === "todo";
   const prevY = keep ? window.scrollY : null;
   const prevRail = keep ? ($("#v-prep .ootd-rail")?.scrollLeft ?? 0) : 0;
+  const prevDoneOpen = keep ? !!$("#tdDoneFold")?.open : false;
   const ootdHtml = `
     <section class="ootd-wrap" aria-label="12 月底 Tampa 穿搭参考">
       <div class="ootd-head">
@@ -3142,14 +3197,22 @@ function renderPrep(keep){
           </div>`).join("")}
       </div>
     </section>`;
+  const todoRow = (it, done) => `<button type="button" class="pk-row ${done?'done':''}" role="checkbox" aria-checked="${done}" data-ck="${it.id}">
+      <span class="ck-box" aria-hidden="true">${done?'✓':''}</span>
+      <span><span class="ck-txt" style="display:block">${it.t}</span><span class="ck-sub" style="display:block">${it.s}</span></span>
+    </button>`;
+  const todoOpen = TODOS.filter(it => !state.checks[it.id]);
+  const todoDone = TODOS.filter(it => !!state.checks[it.id]);
   const body = isTodo
-    ? TODOS.map(it=>{
-        const done = !!state.checks[it.id];
-        return `<button type="button" class="pk-row ${done?'done':''}" role="checkbox" aria-checked="${done}" data-ck="${it.id}">
-          <span class="ck-box" aria-hidden="true">${done?'✓':''}</span>
-          <span><span class="ck-txt" style="display:block">${it.t}</span><span class="ck-sub" style="display:block">${it.s}</span></span>
-        </button>`;
-      }).join("")
+    ? (todoOpen.length
+        ? `<div class="td-open">${todoOpen.map(it => todoRow(it, false)).join("")}</div>`
+        : `<p class="done-empty">行前待办都搞定啦。</p>`)
+      + (todoDone.length
+        ? `<details class="acc-box done-fold" id="tdDoneFold"${prevDoneOpen ? " open" : ""}>
+            <summary><span>已完成 · ${todoDone.length} 项</span><span class="fold-hint" aria-hidden="true"></span></summary>
+            <div class="acc-body">${todoDone.map(it => todoRow(it, true)).join("")}</div>
+          </details>`
+        : "")
     : ootdHtml + PACK.map(gr=>{
         const n = gr.items.filter(x => state.checks[x.id]).length;
         return `<div class="pk-g"><span>${gr.g}</span><span class="pk-gc">${n} / ${gr.items.length}</span></div>` +
@@ -3180,6 +3243,26 @@ function renderPrep(keep){
   $$("[data-pt]").forEach(b => b.addEventListener("click", ()=>{ state.prepTab = b.dataset.pt; renderPrep(); }));
   $("#v-prep").querySelectorAll("[data-ck]").forEach(r => r.addEventListener("click", ()=>{
     const id = r.dataset.ck;
+    if(isTodo){
+      const hadFv = r.matches(":focus-visible");
+      const cur = !!state.checks[id];
+      const next = !cur;
+      const scope = cur ? "#tdDoneFold [data-ck]" : "#v-prep .td-open [data-ck]";
+      const sibs = [...document.querySelectorAll(scope)].map(el => el.dataset.ck);
+      const idx = sibs.indexOf(id);
+      const nextId = sibs[idx + 1] || sibs[idx - 1] || null;
+      state.checks[id] = next;
+      save("tampa2027_ck_v1", state.checks);
+      renderPrep(true);
+      toast(next ? "已收进底部「已完成」" : "已移回待办");
+      if(hadFv){
+        const target = (nextId && $(`#v-prep [data-ck="${nextId}"]`))
+          || (next ? $("#tdDoneFold summary") : $(`#v-prep [data-ck="${id}"]`))
+          || $("#v-prep .td-open [data-ck]");
+        target?.focus({preventScroll:true});
+      }
+      return;
+    }
     state.checks[id] = !state.checks[id];
     save("tampa2027_ck_v1", state.checks);
     renderPrep(true);
