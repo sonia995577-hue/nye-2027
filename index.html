@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<!-- tampa-mobile-v2r7-20261229 -->
+<!-- tampa-mobile-v2r8-20261229 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -225,12 +225,22 @@ body.sheet-open .app{transform:scale(.97)}
 .pass-card.hero{background:#FFFFFF;box-shadow:var(--shadow);border:1px solid var(--line)}
 .pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px dashed #E4DFD5}
 .pass-badge{font-size:12px;font-weight:750;color:var(--ok);display:inline-flex;align-items:center;gap:6px}
-.pass-grid{padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}
-.pass-cell.wide{grid-column:1 / -1}
+.pass-grid{padding:12px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px}
+.pass-cell{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.pass-cell.wide{grid-column:1 / -1;align-items:stretch}
 .pass-k{display:block;font-size:10.5px;font-weight:700;color:#9C968E;letter-spacing:.03em;margin-bottom:2px}
-.pass-v{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--ink);line-height:1.35;word-break:break-word}
-.cp-chip{border:1px solid #E2DDD4;background:#fff;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:750;color:var(--accent);cursor:pointer;white-space:nowrap;flex-shrink:0}
-.cp-chip:active{background:var(--ok);border-color:var(--ok);color:#fff}
+.pass-v{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:var(--ink);line-height:1.35;letter-spacing:-.01em;font-variant-numeric:tabular-nums;word-break:break-word}
+.pass-v.sm{font-size:12.5px;white-space:nowrap;height:20px;align-items:center}
+.cp-val{position:relative;display:flex;width:fit-content;align-items:center;gap:5.5px;max-width:calc(100% + 10px);height:24px;border:0;background:transparent;padding:2px 5px;margin:-2px -5px;border-radius:6px;font-family:var(--font);font-size:12.5px;font-weight:750;line-height:1.35;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;white-space:nowrap;text-align:left;-webkit-tap-highlight-color:transparent;transition:background-color .14s var(--ease)}
+.cp-val::after{content:"";position:absolute;inset:-8px -4px}
+.cp-val:active{background:#ECEAE4}
+.cp-val:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.cp-ico{display:inline-flex;align-items:center;justify-content:center;color:#756F67;flex-shrink:0;transition:color .14s var(--ease),transform .14s var(--ease)}
+.cp-ico svg.i{stroke-width:1.85}
+.cp-val:active .cp-ico,.cp-val.is-copied .cp-ico{color:var(--ink)}
+.cp-val.is-copied .cp-ico svg.i{stroke-width:2.2}
+@media (hover:hover){.cp-val:hover{background:#F4F3EF}.cp-val:hover .cp-ico{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.cp-val,.cp-ico{transition:none}}
 
 /* Map View v4: Hawaii 2.5D pure-white plush island + coastal vector + docked draggable sheet */
 #v-map{position:fixed;inset:0;max-width:430px;margin:0 auto;padding:0;z-index:20;background:#FFFFFF;animation:none;font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -666,7 +676,7 @@ dialog.ootd-dlg::backdrop{background:rgba(31,29,26,.55);-webkit-backdrop-filter:
 .dock-btn{border:0;background:transparent;color:rgba(255,255,255,.72);border-radius:999px;padding:9px 8px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .2s var(--ease),color .2s}
 .dock-btn[aria-selected="true"]{background:#fff;color:var(--ink)}
 
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .22s var(--ease);z-index:110;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .22s var(--ease);z-index:110;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 svg.i{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 </style>
@@ -774,7 +784,7 @@ svg.i{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke
     </div>
   </div>
 </dialog>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const A = "tampa_2027_mobile_assets/";
@@ -805,6 +815,8 @@ const ICONS = {
   info:`<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>`,
   nav:`<polygon points="3 11 22 2 13 21 11 13 3 11"/>`,
   walk:`<circle cx="13" cy="4" r="1.8"/><path d="M7 21l3-6 2-5 3 2 2 3"/><path d="M12 10l-3 2-1 3"/><path d="M10 15l4 2 2 4"/>`,
+  copy:`<rect x="9" y="9" width="13" height="13" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>`,
+  check:`<path d="M20 6 9 17l-5-5"/>`,
 };
 const ico = (k, s=13.5) => `<svg class="i" aria-hidden="true" style="width:${s}px;height:${s}px" viewBox="0 0 24 24">${ICONS[k]||ICONS.pin}</svg>`;
 
@@ -1222,13 +1234,42 @@ function toast(msg){
   toastTimer = setTimeout(()=> el.classList.remove("show"), 1800);
 }
 
-function copyText(txt, label="已复制"){
-  navigator.clipboard?.writeText(txt).then(()=> toast(label + "：" + txt)).catch(()=>{
-    const ta = document.createElement("textarea");
-    ta.value = txt; document.body.appendChild(ta); ta.select();
-    document.execCommand("copy"); ta.remove();
+function copyText(txt, label="已复制", btn=null){
+  const onOk = ()=>{
     toast(label + "：" + txt);
-  });
+    const slot = btn && btn.querySelector(".cp-ico");
+    if(slot){
+      btn.classList.add("is-copied");
+      slot.innerHTML = ico("check", 14);
+      clearTimeout(btn._cpT);
+      btn._cpT = setTimeout(()=>{
+        btn.classList.remove("is-copied");
+        slot.innerHTML = ico("copy", 14);
+      }, 1600);
+    }
+  };
+  const fallback = ()=>{
+    const hadFv = !!(btn && btn.matches && btn.matches(':focus-visible'));
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.focus({preventScroll:true});
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    let ok = false;
+    try{ ok = document.execCommand("copy"); }catch(_){}
+    ta.remove();
+    if(hadFv && btn && btn.isConnected) btn.focus({preventScroll:true});
+    if(ok) onOk();
+    else toast("复制失败，请长按手动复制");
+  };
+  if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+    navigator.clipboard.writeText(txt).then(onOk).catch(fallback);
+  } else {
+    fallback();
+  }
 }
 
 function allStops(){ return DAYS.flatMap(d => d.stops.map(s => ({...s, day:d}))); }
@@ -3003,37 +3044,32 @@ function renderBookings(){
         </div>
         <div class="pass-cell">
           <span class="pass-k">电子门锁密码</span>
-          <span class="pass-v"><span style="font-family:var(--mono)">2027</span><button type="button" class="cp-chip" data-cp="2027">复制</button></span>
+          <button type="button" class="cp-val" data-cp="2027" data-cp-lbl="已复制门锁密码" aria-label="2027，复制电子门锁密码"><span>2027</span><span class="cp-ico" aria-hidden="true">${ico("copy",14)}</span></button>
         </div>
         <div class="pass-cell">
           <span class="pass-k">Airbnb 确认码</span>
-          <span class="pass-v"><span style="font-family:var(--mono)">HMWJZF4HAR</span><button type="button" class="cp-chip" data-cp="HMWJZF4HAR">复制</button></span>
+          <button type="button" class="cp-val" data-cp="HMWJZF4HAR" data-cp-lbl="已复制确认码" aria-label="HMWJZF4HAR，复制 Airbnb 确认码"><span>HMWJZF4HAR</span><span class="cp-ico" aria-hidden="true">${ico("copy",14)}</span></button>
         </div>
-        <div class="pass-cell wide">
-          <span class="pass-k">Wi-Fi 网络与密码</span>
-          <span class="pass-v" style="justify-content:space-between">
-            <span style="font-family:var(--mono);font-size:12.5px">SpectrumSetup-12CF</span>
-            <button type="button" class="cp-chip" data-cp="SpectrumSetup-12CF">复制名</button>
-          </span>
-          <span class="pass-v" style="justify-content:space-between;margin-top:4px">
-            <span style="font-family:var(--mono);font-size:12.5px">frostyowner911</span>
-            <button type="button" class="cp-chip" data-cp="frostyowner911">复制密码</button>
-          </span>
+        <div class="pass-cell">
+          <span class="pass-k">Wi-Fi 网络</span>
+          <span class="pass-v sm">SpectrumSetup-12CF</span>
         </div>
-        <div class="pass-cell wide" style="display:flex;justify-content:space-between;gap:12px">
-          <div>
-            <span class="pass-k">入住 / 退房</span>
-            <span class="pass-v" style="font-size:12.5px;white-space:nowrap">12/30 15:00 · 1/3 11:00</span>
-          </div>
-          <div>
-            <span class="pass-k">房东 Andi 紧急电话</span>
-            <span class="pass-v" style="font-size:12px;white-space:nowrap">813-503-5056<button type="button" class="cp-chip" data-cp="813-503-5056">复制</button></span>
-          </div>
+        <div class="pass-cell">
+          <span class="pass-k">Wi-Fi 密码</span>
+          <button type="button" class="cp-val" data-cp="frostyowner911" data-cp-lbl="已复制 Wi-Fi 密码" aria-label="frostyowner911，复制 Wi-Fi 密码"><span>frostyowner911</span><span class="cp-ico" aria-hidden="true">${ico("copy",14)}</span></button>
+        </div>
+        <div class="pass-cell">
+          <span class="pass-k">入住 / 退房</span>
+          <span class="pass-v sm">12/30 15:00 · 1/3 11:00</span>
+        </div>
+        <div class="pass-cell">
+          <span class="pass-k">房东 Andi 紧急电话</span>
+          <button type="button" class="cp-val" data-cp="813-503-5056" data-cp-lbl="已复制房东电话" aria-label="813-503-5056，复制房东 Andi 紧急电话"><span>813-503-5056</span><span class="cp-ico" aria-hidden="true">${ico("copy",14)}</span></button>
         </div>
       </div>
       <div class="stay-actions">
         <a class="l3-btn-pri" href="${mapsUrl(HOME_Q)}" target="_blank" rel="noopener">${ico("nav",13)}<span>Google Maps 导航</span></a>
-        <button type="button" class="l3-btn-sec" data-cp="${HOME_ADDR}">复制地址</button>
+        <button type="button" class="l3-btn-sec" data-cp="${HOME_ADDR}" data-cp-lbl="地址已复制">复制地址</button>
       </div>
     </div>
 
@@ -3061,7 +3097,7 @@ function renderBookings(){
     <div class="sec-label"><span>航班与门票订单</span><span>${BOOKINGS.length} 项</span></div>
     ${cards}`;
 
-  $("#v-bookings").querySelectorAll("[data-cp]").forEach(b => b.addEventListener("click", ()=> copyText(b.dataset.cp)));
+  $("#v-bookings").querySelectorAll("[data-cp]").forEach(b => b.addEventListener("click", ()=> copyText(b.dataset.cp, b.dataset.cpLbl || "已复制", b)));
   $("#v-bookings").querySelectorAll("[data-ck]").forEach(r => r.addEventListener("click", ()=>{
     state.checks[r.dataset.ck] = !state.checks[r.dataset.ck];
     save("tampa2027_ck_v1", state.checks); renderBookings();
